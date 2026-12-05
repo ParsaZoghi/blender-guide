@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wheatgrass Table · Eight Scenes in Blender</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/guide.css">
+<script src="../assets/guide.js" defer></script>
+</head>
+<body>
+<div class="shell">
+<nav class="toc" aria-label="Chapters">
+  <h2>Chapters</h2>
+  <ol>
+    <li><a href="../index.html#start">How to use this guide</a></li>
+    <li><a href="../foundations/index.html#foundations">Part 1 · Foundations</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-interface">The interface</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-navigate">Moving around</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-space">3D space and units</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-objects">Objects and collections</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-transform">Move, rotate, scale</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-mesh">Meshes and Edit Mode</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-primitives">Primitives</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-modifiers">Modifiers</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-curves">Curves</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-materials">Materials and nodes</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-uv">UV maps</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-light">Lighting</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-camera">Cameras</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-render">Rendering</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-anim">Animation</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-files">Files and habits</a></li>
+    <li><a class="p1" href="../01-basketball/index.html#court">Part 2 · Basketball court</a></li>
+    <li><a class="p2" href="../02-clothes/index.html#bench">Part 3 · Team benches</a></li>
+    <li><a class="p3" href="../03-fruits/index.html#fruits">Part 4 · Fruit table</a></li>
+    <li><a class="p4" href="../04-warmobile/index.html#warmobile">Part 5 · Warmobile</a></li>
+    <li><a class="p5" href="../05-ancient-theatre/index.html#theatre">Part 6 · Ancient Theatre</a></li>
+    <li><a class="p6" href="../06-figurehead/index.html#figurehead">Part 7 · Figurehead</a></li>
+    <li><a class="p7" href="../07-city/index.html#city">Part 8 · City block</a></li>
+    <li><a class="p8" href="#wheat">Part 9 · Wheatgrass table</a></li>
+    <li class="sub"><a href="#wheat-in-the-scene">What's in the scene</a></li>
+    <li class="sub"><a href="#wheat-s1-file">Step 1 · New file and collections</a></li>
+    <li class="sub"><a href="#wheat-s2-append">Step 2 · Bring in the room from Part 4</a></li>
+    <li class="sub"><a href="#wheat-s3-table">Step 3 · A cylinder table</a></li>
+    <li class="sub"><a href="#wheat-s4-cloth">Step 4 · Drop the tablecloth</a></li>
+    <li class="sub"><a href="#wheat-s5-linen">Step 5 · Linen texture</a></li>
+    <li class="sub"><a href="#wheat-s6-bowl">Step 6 · The bowl from a half profile</a></li>
+    <li class="sub"><a href="#wheat-s7-soil">Step 7 · Uneven soil</a></li>
+    <li class="sub"><a href="#wheat-s8-grass">Step 8 · Wheatgrass from hair</a></li>
+    <li class="sub"><a href="#wheat-s9-plate">Step 9 · The fruit plate from Part 4</a></li>
+    <li class="sub"><a href="#wheat-s10-render">Step 10 · Cameras and render</a></li>
+    <li><a href="../reference/index.html#fix">When something goes wrong</a></li>
+    <li><a href="../reference/index.html#keys">Shortcut sheet</a></li>
+    <li><a href="../reference/index.html#glossary">Glossary</a></li>
+  </ol>
+</nav>
+
+<main>
+<section id="wheat" class="part wheat">
+<div class="col">
+  <div class="eyebrow">Part 9 · Project 08</div>
+  <h2>Wheatgrass table: linen, a bowl of grass and a plate of fruit</h2>
+  <div class="meta"><span><b>File</b> <span class="path">projects/08-wheatgrass/wheatgrass.blend</span></span><span><b>Output</b> 6 stills from 6 cameras</span><span><b>Engine</b> Cycles</span><span><b>Mesh</b> 16 objects, 70708 faces</span></div>
+  <p class="lede">A low round table covered with a red linen cloth that was dropped onto it with a cloth simulation. On it stand a terracotta plastic bowl of wheatgrass, grown as hair from a bumpy plane of soil, and the sunburst glass plate from Part 4, made smaller, holding nine of its fruits in order of size.</p>
+</div>
+<figure class="wide"><img src="img/wg_cam01.jpg" width="1400" height="788" alt="A low round walnut table with a red linen cloth draped over its edge, a glass plate of fruit arranged from small at the front to large at the back, and a terracotta bowl of wheatgrass" loading="lazy"><figcaption><span class="path">renders/Cam_01_Overview_Front.png</span>. The whole table: the draped red linen cloth, the sunburst plate with every fruit in view (smallest in front, melons behind) and the bowl of wheatgrass.</figcaption></figure>
+<div class="grid2 wide">
+  <figure><img src="img/wg_cam02.jpg" width="900" height="506" alt="The table seen from above at an angle: the cloth's corners hanging lowest, the plate of fruit and the bowl of grass" loading="lazy"><figcaption>Cam_02_Overview_High: the rectangular red cloth on the round table, its corners hanging lowest.</figcaption></figure>
+  <figure><img src="img/wg_cam03.jpg" width="900" height="506" alt="A low side view of the table, with the cloth's folds over the edge and the walnut cylinder below" loading="lazy"><figcaption>Cam_03_Overview_Low_Side: the drape over the edge and the walnut cylinder under it.</figcaption></figure>
+  <figure><img src="img/wg_cam04.jpg" width="900" height="506" alt="The terracotta plastic bowl full of upright green wheatgrass" loading="lazy"><figcaption>Cam_04_Wheatgrass_Bowl: the spun bowl and the hair grass, pale at the root, green at the tip.</figcaption></figure>
+  <figure><img src="img/wg_cam05.jpg" width="900" height="506" alt="A close view over the bowl's rolled rim into the blades of wheatgrass" loading="lazy"><figcaption>Cam_05_Grass_Macro: the blades rising from the soil, just inside the rim.</figcaption></figure>
+</div>
+
+<div class="col">
+  <h3 id="wheat-in-the-scene">What's in the scene</h3>
+  <p>Everything is in metres: <b>X</b> right, <b>Y</b> away from the front camera, <b>Z</b> up, with the floor at Z 0 and the tabletop at Z 0.45. The plan is written down in <span class="path">projects/08-wheatgrass/prompt.md</span>, and every number below lives in <span class="path">scripts/layout.py</span>. Only simple tools are used: extrude, Boolean, bevel, the Screw modifier (lathe), Displace and a hair particle system; the objects reused from Part 4 keep the modifiers they were built with.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Collection</th><th>What it is</th><th>Built with</th></tr></thead>
+    <tbody>
+      <tr><td><code>Room</code></td><td>A wide floor disc (no backdrop: the Part 4 world fills the background)</td><td>one filled circle</td></tr>
+      <tr><td><code>Table</code></td><td>The walnut cylinder table and the linen tablecloth</td><td>Append, scale, extrude; cloth simulation</td></tr>
+      <tr><td><code>Lights</code></td><td>The five area lights from Part 4</td><td>Append, raise</td></tr>
+      <tr><td><code>Fruit Plate</code></td><td>The sunburst plate and nine fruits (with their stems) from Part 4</td><td>Append, move</td></tr>
+      <tr><td><code>Wheatgrass</code></td><td>The bowl, the soil disc (and its hidden cutter), the grass</td><td>half profile + Screw; grid + Boolean + Displace; hair particles</td></tr>
+      <tr><td><code>Render Cameras</code></td><td>6 cameras, with <code>Camera Focus Targets</code> inside</td><td>cameras and empties</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="wheat-s1-file">Step 1 · New file and collections</h3>
+  <ol class="steps">
+    <li><b>File › New › General</b>, delete the cube, camera and light. Save as <span class="path">projects/08-wheatgrass/wheatgrass.blend</span>.</li>
+    <li><b>Scene</b> tab › Units: Metric, Unit Scale <span class="v">1.0</span>, Length Meters. Make the collections from the table above.</li>
+  </ol>
+
+  <h3 id="wheat-s2-append">Step 2 · Bring in the room from Part 4</h3>
+  <ol class="steps">
+    <li><b>File › Append</b>, open <span class="path">03-fruits/fruits.blend</span> › Object, and pick <code>Kitchen_Table</code> and the five lights (<code>Key_Softbox</code>, <code>Fill_Panel</code>, <code>Rim_Strip_Left</code>, <code>Rim_Strip_Right</code>, <code>Top_Disk</code>). Append the <b>World</b> named <code>World</code> too, and set it in the World tab.</li>
+    <li>In Part 4 the tabletop was at Z 0; here it will be at Z <span class="v">0.45</span>, so move each light up by 0.45 (the key softbox ends at (−2.0, −2.3, 2.75)). The kitchen backdrop is left out: behind the table you see the floor running off and the Part 4 world.</li>
+    <li>Copy the images the appended objects use (the plate and fruit skins, in Step 9) into <span class="path">08-wheatgrass/assets/textures/</span> under the same folder names, and repoint them there, so this project doesn't depend on the other folder.</li>
+    <li><b>Floor</b>: <b>Add › Mesh › Circle</b>, Vertices <span class="v">128</span>, Radius <span class="v">20</span>, Fill Type <b>N-Gon</b>, at Z 0: wide enough that its edge never shows. Material <b>Mat_Floor</b>: Base Color <span class="v">(0.18, 0.14, 0.11)</span>, Roughness 0.7, a plain warm grey stone.</li>
+  </ol>
+
+  <h3 id="wheat-s3-table">Step 3 · A cylinder table</h3>
+  <p>The Part 4 table is a 7.2 m round top only 5 cm thick. It becomes a real low table in two moves.</p>
+  <ol class="steps">
+    <li>Select <code>Kitchen_Table</code>, rename it <code>Table_Cylinder</code>. <kbd>Tab</kbd>, <kbd>A</kbd>, and scale it on X and Y only (<kbd>S</kbd> <kbd>Shift</kbd>+<kbd>Z</kbd>) by <span class="v">0.1812</span>, so it is <span class="v">1.3</span> m across. Move it so its top face is at the object's origin.</li>
+    <li>Select only the bottom face (look from below, <kbd>Ctrl</kbd>+Numpad <kbd>7</kbd>) and <kbd>E</kbd> <code>-0.40</code>: the bottom is pushed down and the side wall grows with it. <kbd>Tab</kbd> out and set the object's Z to <span class="v">0.45</span>; the bottom now touches the floor.</li>
+    <li>The Bevel modifier (width 0.006, 3 segments) and the <b>Table_Walnut</b> material come along. The walnut grain uses Object coordinates, so after editing the mesh the grain keeps its real-world size.</li>
+  </ol>
+  <aside class="why"><span class="tag">Why edit the mesh, not the object's scale</span><p>Scaling in Edit Mode changes the real size of the geometry, so the grain pattern (which reads Object coordinates) and the bevel width stay in true metres. Scaling the object instead would shrink the grain and the bevel with it.</p></aside>
+
+  <h3 id="wheat-s4-cloth">Step 4 · Drop the tablecloth</h3>
+  <p>The same technique as the towels and pennants in <a href="../02-clothes/index.html#bench-s4-cloth-simulation-basics">Part 3</a>: a flat grid falls onto the table under gravity and settles into folds.</p>
+  <ol class="steps">
+    <li><b>Collisions first.</b> Select <code>Table_Cylinder</code> › Physics tab › <b>Collision</b>, Thickness Outer <span class="v">0.003</span>, Friction <span class="v">8</span>. Do the same for the floor, so the corners can't sink through it.</li>
+    <li><b>The cloth.</b> <b>Add › Mesh › Grid</b>, X Subdivisions <span class="v">80</span>, Y Subdivisions <span class="v">70</span>, then scale it to <span class="v">1.6 × 1.4</span> m: a 2 cm grid. Name it <code>Tablecloth_Linen</code>, put it at Z <span class="v">0.48</span> (3 cm above the tabletop) and <b>Shade Smooth</b>.</li>
+    <li>Physics tab › <b>Cloth</b>, preset <b>Cotton</b> (linen behaves much like it): Quality Steps <span class="v">8</span>, Mass <span class="v">0.3</span> kg, Tension, Compression and Shear stiffness <span class="v">15</span>, Bending <span class="v">0.5</span>, all dampings <span class="v">5</span>. <b>Collisions</b>: Distance <span class="v">0.003</span>, Self Collisions off. Cache from frame 1 to <span class="v">90</span>.</li>
+    <li>Play the timeline from frame 1. The middle lands flat on the table, the long sides fold over the edge, and the four corners, which reach furthest beyond the round edge, hang lowest, to about 4.5 cm above the floor.</li>
+    <li>On a settled frame (90), open the <b>Cloth</b> modifier's dropdown › <b>Apply</b>. Go back to frame 1: the drape stays. Remove the Collision from the table and floor.</li>
+    <li>Then the same finishing stack as the 02 towels: <b>Subdivision</b> (Viewport 1, Render 2), <b>Displace</b> named Wrinkles (a Clouds texture, Size <span class="v">0.06</span>, Depth 2, Strength <span class="v">0.003</span>, Midlevel 0.5), and <b>Solidify</b> (Thickness <span class="v">0.0015</span>, Offset −1, so it thickens downward into the gap above the table).</li>
+  </ol>
+  <aside class="why"><span class="tag">Why a rectangle on a round table</span><p>A round table pushes up the middle of each side of a rectangle the most, so the cloth's sides only just fold over, while its corners reach furthest past the edge and fall into long points. That is what a real rectangular cloth does on a round table, and the simulation finds those folds by itself.</p></aside>
+
+  <h3 id="wheat-s5-linen">Step 5 · Linen texture</h3>
+  <p>Two images, both painted by <span class="path">scripts/textures.py</span>, are multiplied together:</p>
+  <ul>
+    <li><span class="path">linen/linen_weave.png</span>: a <span class="v">5 × 5</span> cm tile of plain weave, 100 threads each way, over one, under one, each thread a little thicker or thinner than the next. Its edges meet, so it repeats seamlessly. A red palette: deep madder-red warp threads <span class="v">(0.52, 0.03, 0.04)</span> crossed by brighter cherry-red weft threads <span class="v">(0.70, 0.09, 0.07)</span> sRGB, so the cloth reads red with a fine two-tone texture up close.</li>
+    <li><span class="path">linen/linen_cloth.png</span>: the whole 1.6 × 1.4 m cloth in near-white: a gentle drift in the dye, short lighter slubs in the threads, a hem band <span class="v">2.5</span> cm wide that is a touch darker (two layers), and a dashed line of stitches along it.</li>
+  </ul>
+  <ol class="steps">
+    <li>Material <b>Mat_Linen</b>: Texture Coordinate (UV) › Mapping (Scale <span class="v">32, 28, 1</span>, so the 5 cm tile repeats 32 × 28 times) › Image <span class="path">linen_weave.png</span>. UV › Image <span class="path">linen_cloth.png</span> (Extension <b>Extend</b>).</li>
+    <li>A <b>Mix</b> node (Color, <b>Multiply</b>, Factor 1) of the two › Base Color. The weave also goes into a <b>Bump</b> (Strength <span class="v">0.35</span>, Distance <span class="v">0.0004</span>) › Normal.</li>
+    <li>Principled: Roughness <span class="v">0.85</span>, Sheen Weight <span class="v">0.25</span>, Sheen Roughness 0.5, Sheen Tint <span class="v">(0.8, 0.12, 0.10)</span>: the soft halo fabric has at grazing angles, tinted red so the folds don't wash out pink.</li>
+  </ol>
+</div>
+<figure class="wide" style="max-width:900px"><img src="img/wg_textures.jpg" width="900" height="300" alt="The three painted textures: a close patch of red two-tone linen weave, a corner of the whole cloth with its darker hem and stitches, and a tile of dark potting soil with pale grit" loading="lazy"><figcaption>The painted images: the linen weave tile, a corner of the whole-cloth image with its hem and stitches, and the soil tile.</figcaption></figure>
+<div class="col">
+
+  <h3 id="wheat-s6-bowl">Step 6 · The bowl from a half profile</h3>
+  <p>Like the lamp posts in Part 8 and the plates in Part 4: draw half of the outline, then spin it around Z.</p>
+  <ol class="steps">
+    <li>Front view (Numpad <kbd>1</kbd>), a single vertex at the origin, then extrude (<kbd>E</kbd>) point by point, as (radius, height) in metres: <span class="v">(0, 0)</span> <span class="v">(0.072, 0)</span> <span class="v">(0.078, 0.002)</span> <span class="v">(0.080, 0.006)</span> (the flat bottom and a rounded foot), <span class="v">(0.105, 0.064)</span> <span class="v">(0.108, 0.068)</span> <span class="v">(0.113, 0.069)</span> <span class="v">(0.115, 0.071)</span> <span class="v">(0.114, 0.074)</span> <span class="v">(0.110, 0.075)</span> <span class="v">(0.106, 0.073)</span> (the flared wall and a rolled rim), and back down the inside: <span class="v">(0.103, 0.067)</span> <span class="v">(0.077, 0.008)</span> <span class="v">(0.074, 0.005)</span> <span class="v">(0, 0.005)</span>.</li>
+    <li><b>Screw</b> modifier: Axis Z, Angle 360°, Screw 0, Steps <span class="v">48</span>, Merge on (0.0005), Smooth Shading on. The bowl is 23 cm across and 7.5 cm tall, with a 3 mm wall.</li>
+    <li>Place it at <span class="v">(0.40, 0, 0.456)</span>, on the cloth. Material <b>Mat_Bowl_Terracotta_Plastic</b>: Base Color <span class="v">(0.51, 0.11, 0.03)</span> (terracotta orange), Roughness <span class="v">0.55</span>, Specular IOR Level 0.45: matte plastic with a soft sheen.</li>
+  </ol>
+
+</div>
+<div class="grid2 wide">
+  <figure><img src="img/wg_step1.jpg" width="900" height="506" alt="The bowl’s half profile seen from the front: a line along the bottom, up the flared wall, round the rolled rim and back down the inside, beside a thin vertical axis" loading="lazy"><figcaption>1 · The half profile, drawn point by point, and the Z axis it will spin around.</figcaption></figure>
+  <figure><img src="img/wg_step2.jpg" width="900" height="506" alt="The terracotta bowl after the Screw modifier spins the profile 360 degrees around the axis" loading="lazy"><figcaption>2 · Screw, 360° around Z: the profile sweeps out the whole bowl.</figcaption></figure>
+</div>
+<div class="col">
+  <h3 id="wheat-s7-soil">Step 7 · Uneven soil</h3>
+  <ol class="steps">
+    <li><b>Add › Mesh › Grid</b>, <span class="v">72 × 72</span> subdivisions, 0.21 m square, <b>Shade Smooth</b>, at <span class="v">(0.40, 0, 0.508)</span>: 5.2 cm above the bowl's bottom. Name it <code>Soil</code>.</li>
+    <li><b>Cut it round</b>: add a Cylinder, Radius <span class="v">0.095</span> (just inside the bowl's wall at that height), Depth 0.1, at the same place; Display As Wire, render off, in its own collection <code>Soil Cutter</code>. On <code>Soil</code>: <b>Boolean</b>, <b>Intersect</b>, Exact, Object the cylinder. Only the disc inside the cylinder is left.</li>
+    <li><b>Make it uneven</b>: <b>Displace</b> modifier, Direction <b>Z</b>, Coordinates <b>Local</b>, Strength <span class="v">0.007</span>, Midlevel 0.5, with a new texture of type <b>Musgrave</b> (Type <b>fBm</b>, the fractal noise: Size <span class="v">0.025</span>, Octaves <span class="v">4</span>, Dimension <span class="v">1.2</span>, Lacunarity 2). The soil rises and dips by a few millimetres in clods.</li>
+    <li>Material <b>Mat_Soil</b>: UV › Mapping (Scale <span class="v">2.1, 2.1, 1</span>) › Image <span class="path">soil/soil.png</span> (a 10 cm tile of dark brown crumbs, darker clods and pale grit, painted by script) › Base Color, and into a Bump (Strength 0.6, Distance 0.002); Roughness 0.95.</li>
+  </ol>
+</div>
+<div class="grid2 wide">
+  <figure><img src="img/wg_step3.jpg" width="900" height="506" alt="A flat square grid plane inside the bowl, its corners sticking out through the wall, with a blue wire cylinder around it" loading="lazy"><figcaption>3 · The flat grid (too big, its corners stick out) and the cylinder cutter.</figcaption></figure>
+  <figure><img src="img/wg_step4.jpg" width="900" height="506" alt="The grid cut to a flat disc that fits inside the bowl" loading="lazy"><figcaption>4 · Boolean, Intersect: only the disc inside the cylinder is left.</figcaption></figure>
+  <figure><img src="img/wg_step5.jpg" width="900" height="506" alt="The soil disc made bumpy in plain clay colour" loading="lazy"><figcaption>5 · Displace along Z with fractal noise: the disc rises and dips in clods.</figcaption></figure>
+  <figure><img src="img/wg_step6.jpg" width="900" height="506" alt="The bumpy soil disc with its dark brown soil texture" loading="lazy"><figcaption>6 · The soil image texture on top.</figcaption></figure>
+</div>
+<div class="col">
+  <aside class="why"><span class="tag">Why Displace after the Boolean</span><p>The Boolean only keeps the grid's points inside the cylinder (plus a ring of new points along the cut), so the Displace that follows moves a clean round disc. The soil's radius is kept a few millimetres inside the bowl's outer wall even where it dips, so no bump can poke through the plastic.</p></aside>
+
+  <h3 id="wheat-s8-grass">Step 8 · Wheatgrass from hair</h3>
+  <p>3ds Max grows hair with its Hair and Fur modifier on the mesh itself. Blender's counterpart is the <b>Hair</b> particle system, which also lives in the object's modifier stack and is set up with a handful of sliders.</p>
+  <ol class="steps">
+    <li><b>Where it grows</b>: in the Data tab, add a vertex group <code>Grass_Density</code> and assign weight 1 to every soil point more than 8 mm inside the edge. The blades then never start right against the wall, where they would grow through it.</li>
+    <li>Select <code>Soil</code> › Particles tab › <b>+</b> › type <b>Hair</b>. Number <span class="v">2600</span>, Hair Length <span class="v">0.13</span> m, Segments 6. <b>Emission</b>: Faces, Random, Even Distribution. Advanced off: the strands grow straight out of the soil, so the bumps give each one its own small lean.</li>
+    <li><b>Source</b>: tick <b>Use Modifier Stack</b>, so the hair grows from the cut, bumpy disc and not from the square grid under it. <b>Vertex Groups › Density</b>: <code>Grass_Density</code>.</li>
+    <li><b>Children</b>: <b>Interpolated</b>, Display Amount 3, Render Amount <span class="v">6</span> (so about 15,600 blades render), Radius 0.003. Length 1 with Threshold <span class="v">0.35</span> (a third of them a little shorter), Clump 0.08, Roughness Uniform 0.002 and Endpoint 0.004, so each blade wavers a little.</li>
+    <li><b>Hair Shape</b>: Diameter Root <span class="v">1</span>, Tip <span class="v">0.2</span>, Scale <span class="v">0.002</span> (2 mm at the root), Shape −0.2 (wide most of the way, then a point). Render tab › Curves › Shape <b>Ribbons</b>: flat strands, like real blades.</li>
+    <li>Material slot 2 on the soil, <b>Mat_Wheatgrass</b>, and set it in the particle Render panel: <b>Hair Info</b> › Intercept › Color Ramp (root <span class="v">(0.71, 0.71, 0.39)</span> pale, at 0.16 <span class="v">(0.15, 0.45, 0.03)</span> fresh green, tip <span class="v">(0.04, 0.20, 0.01)</span> deeper green); Hair Info › Random mixes in a slight per-blade tint; Roughness 0.45, Subsurface 0.15.</li>
+  </ol>
+</div>
+<div class="grid2 wide">
+  <figure><img src="img/wg_step7.jpg" width="900" height="506" alt="Upright green strands growing from the soil in the bowl, fairly sparse" loading="lazy"><figcaption>7 · The hair: the 2,600 parent strands alone.</figcaption></figure>
+  <figure><img src="img/wg_step8.jpg" width="900" height="506" alt="The finished dense tuft of wheatgrass in the bowl" loading="lazy"><figcaption>8 · With the interpolated children (six per parent) and the material: the finished wheatgrass.</figcaption></figure>
+</div>
+<div class="col">
+  <aside class="file"><span class="tag">In your file</span><p>The bowl, the soil and the grass are built by <span class="path">scripts/build_wheatgrass.py</span>, and the eight step pictures above come from <span class="path">scripts/step_pictures.py</span> (full size in <span class="path">renders/steps/</span>); the soil keeps its Boolean, Displace and particle modifiers live, so you can change the bumps or the grass and see it update.</p></aside>
+
+  <h3 id="wheat-s9-plate">Step 9 · The fruit plate from Part 4</h3>
+  <ol class="steps">
+    <li>Append <code>Plate_01_Watermelons</code> (the etched sunburst plate, 0.84 m across in Part 4), scale it by <span class="v">0.8</span> so it is <span class="v">0.67</span> m across and the fruit sit close together, and set it at <span class="v">(−0.15, 0, 0.456)</span>, its foot ring resting on the cloth.</li>
+    <li>Append the nine fruits with their stems and place them <b>in order of size</b>, smallest to largest, in three rows from the front of the plate to the back and left to right in each row: the small fruit in front can't hide the big ones behind, so the front camera sees all nine. To rest one on the glass, move it down until its lowest point just touches the plate, looking from the side (Numpad <kbd>3</kbd>) with X-ray on.</li>
+    <li>The cherries' stems are one curve shared by both cherries: add an empty <code>Cherry_Red_Pair</code> between them, parent both cherries and the stems to it (Keep Transform), and move the empty.</li>
+  </ol>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Fruit (Part 4 object)</th><th>Which one (row, order by size)</th><th>Location</th><th>Turn (Z)</th></tr></thead>
+    <tbody>
+      <tr><td><code>Cherry_Red_A</code>, <code>_B</code>, <code>_Stems</code></td><td>the normal red cherries, one pair (front row, 1)</td><td class="n">pair at (−0.35, −0.165, 0.473)</td><td class="n">0°</td></tr>
+      <tr><td><code>Kiwi_Green</code></td><td>the darker kiwi (front row, 2)</td><td class="n">(−0.265, −0.165, 0.491)</td><td class="n">0°</td></tr>
+      <tr><td><code>Orange_Blood</code></td><td>a dark orange: the blood orange (front row, 3)</td><td class="n">(−0.19, −0.165, 0.466)</td><td class="n">0°</td></tr>
+      <tr><td><code>Cucumber_Slicer</code></td><td>the darker cucumber (front row, 4)</td><td class="n">(−0.035, −0.165, 0.497)</td><td class="n">3°</td></tr>
+      <tr><td><code>Pear_Bartlett</code></td><td>the yellow pear (middle row, 5)</td><td class="n">(−0.365, −0.035, 0.469)</td><td class="n">160°</td></tr>
+      <tr><td><code>Apple_Red_Delicious</code></td><td>the red apple (middle row, 6)</td><td class="n">(−0.275, −0.035, 0.466)</td><td class="n">20°</td></tr>
+      <tr><td><code>Zebra_Melon_Orange</code></td><td>the khaki (dark yellow) zebra melon (middle row, 7)</td><td class="n">(−0.15, −0.035, 0.466)</td><td class="n">75°</td></tr>
+      <tr><td><code>Persian_Melon_Canary</code></td><td>the normal yellow oval melon, lying along X (back row, 8)</td><td class="n">(−0.26, 0.12, 0.535)</td><td class="n">3°</td></tr>
+      <tr><td><code>Watermelon_Crimson_Sweet</code></td><td>the normal green, striped watermelon (back row, 9)</td><td class="n">(0.02, 0.12, 0.567)</td><td class="n">180°</td></tr>
+    </tbody>
+  </table></div>
+  <aside class="file"><span class="tag">In your file</span><p><span class="path">scripts/import_fruits.py</span> does the resting for you: it casts rays straight down from the lowest points of each fruit onto the plate and raises or lowers the fruit until the highest of those points of contact just touches the glass.</p></aside>
+</div>
+<figure class="wide" style="max-width:900px"><img src="img/wg_cam06.jpg" width="900" height="506" alt="The smaller sunburst glass plate with the fruit in rows by size: cherries, kiwi, blood orange and cucumber in front, pear, apple and zebra melon in the middle, Persian melon and watermelon at the back" loading="lazy"><figcaption>Cam_06_Fruit_Plate: the nine fruits from Part 4 in order of size, from the cherries at the front left to the watermelon at the back right.</figcaption></figure>
+<div class="col">
+
+  <h3 id="wheat-s10-render">Step 10 · Cameras and render</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Camera</th><th>Location</th><th>Looks at</th><th>Lens</th><th>F-stop</th></tr></thead>
+    <tbody>
+      <tr><td>Cam_01_Overview_Front</td><td class="n">(0, −2.0, 1.07)</td><td class="n">(0, 0, 0.53)</td><td class="n">40</td><td class="n">8</td></tr>
+      <tr><td>Cam_02_Overview_High</td><td class="n">(−0.95, −1.35, 2.0)</td><td class="n">(0, 0, 0.40)</td><td class="n">35</td><td class="n">11</td></tr>
+      <tr><td>Cam_03_Overview_Low_Side</td><td class="n">(1.75, −0.95, 0.67)</td><td class="n">(0, 0, 0.50)</td><td class="n">40</td><td class="n">8</td></tr>
+      <tr><td>Cam_04_Wheatgrass_Bowl</td><td class="n">(0.62, −0.62, 0.71)</td><td class="n">(0.40, 0, 0.56)</td><td class="n">50</td><td class="n">4</td></tr>
+      <tr><td>Cam_05_Grass_Macro</td><td class="n">(0.49, −0.30, 0.62)</td><td class="n">(0.41, −0.06, 0.53)</td><td class="n">70</td><td class="n">5.6</td></tr>
+      <tr><td>Cam_06_Fruit_Plate</td><td class="n">(−0.15, −0.85, 0.79)</td><td class="n">(−0.15, 0, 0.51)</td><td class="n">45</td><td class="n">5.6</td></tr>
+    </tbody>
+  </table></div>
+  <ol class="steps">
+    <li>Each camera gets a focus empty at or just in front of what it looks at, Depth of Field on. Keep them in <code>Render Cameras</code> › <code>Camera Focus Targets</code>.</li>
+    <li>Render tab, as in Part 4: <b>Cycles</b>, GPU, Max Samples <span class="v">192</span>, Noise Threshold 0.015, Denoise on, Max Bounces 12, Transparent 16. Color Management: AgX, <b>Punchy</b>, Exposure <span class="v">−0.4</span>. Output 1920 × 1080 PNG, one image per camera into <span class="path">08-wheatgrass/renders/</span>. Before re-rendering after a change, move the old set into a version folder: <span class="path">renders/v1_kitchen_beige_linen/</span> holds the first renders (the kitchen backdrop, a beige cloth and the full-size plate).</li>
+  </ol>
+  <aside class="file"><span class="tag">In your file</span><p>The scripts in <span class="path">08-wheatgrass/scripts/</span> rebuild everything in order: <span class="path">textures.py</span> (the linen and soil images), <span class="path">build_table.py</span> (room, table, cloth drop), <span class="path">import_fruits.py</span> (plate and fruit), <span class="path">build_wheatgrass.py</span> (bowl, soil, grass), <span class="path">studio.py</span> (cameras and render settings), <span class="path">render.py</span>, and <span class="path">step_pictures.py</span> (the eight step pictures of the wheatgrass). They all read <span class="path">layout.py</span>.</p></aside>
+
+  <h4>Check your result</h4>
+  <ul class="checklist">
+    <li>The table is the Part 4 walnut top, 1.3 m across, extruded down into a 0.45 m cylinder standing on a wide floor, with no kitchen backdrop.</li>
+    <li>A 1.6 × 1.4 m red linen cloth lies flat on top and drapes over the edge, its corners hanging lowest; it shows a fine weave, a darker hem and stitches up close.</li>
+    <li>The terracotta bowl is one spun half profile, with a rolled rim and a 3 mm wall; nothing pokes through it.</li>
+    <li>The soil is a round, slightly bumpy disc (Boolean, then fractal-noise Displace along Z) with a soil image; dense, upright wheatgrass grows from it, pale at the root and green at the tip.</li>
+    <li>The sunburst plate, scaled to 0.67 m, holds exactly the nine chosen fruits from Part 4 (one pair of cherries), each resting on the glass, close together and in order of size, so all nine show in the front view.</li>
+  </ul>
+</div>
+</section>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>City Block · Eight Scenes in Blender</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/guide.css">
+<script src="../assets/guide.js" defer></script>
+</head>
+<body>
+<div class="shell">
+<nav class="toc" aria-label="Chapters">
+  <h2>Chapters</h2>
+  <ol>
+    <li><a href="../index.html#start">How to use this guide</a></li>
+    <li><a href="../foundations/index.html#foundations">Part 1 · Foundations</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-interface">The interface</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-navigate">Moving around</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-space">3D space and units</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-objects">Objects and collections</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-transform">Move, rotate, scale</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-mesh">Meshes and Edit Mode</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-primitives">Primitives</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-modifiers">Modifiers</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-curves">Curves</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-materials">Materials and nodes</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-uv">UV maps</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-light">Lighting</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-camera">Cameras</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-render">Rendering</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-anim">Animation</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-files">Files and habits</a></li>
+    <li><a class="p1" href="../01-basketball/index.html#court">Part 2 · Basketball court</a></li>
+    <li><a class="p2" href="../02-clothes/index.html#bench">Part 3 · Team benches</a></li>
+    <li><a class="p3" href="../03-fruits/index.html#fruits">Part 4 · Fruit table</a></li>
+    <li><a class="p4" href="../04-warmobile/index.html#warmobile">Part 5 · Warmobile</a></li>
+    <li><a class="p5" href="../05-ancient-theatre/index.html#theatre">Part 6 · Ancient Theatre</a></li>
+    <li><a class="p6" href="../06-figurehead/index.html#figurehead">Part 7 · Figurehead</a></li>
+    <li><a class="p7" href="#city">Part 8 · City block</a></li>
+    <li class="sub"><a href="#city-in-the-scene">What's in the scene</a></li>
+    <li class="sub"><a href="#city-s1-file">Step 1 · New file, units, collections</a></li>
+    <li class="sub"><a href="#city-s2-layout">Step 2 · Read the references</a></li>
+    <li class="sub"><a href="#city-s3-slab">Step 3 · The block slab</a></li>
+    <li class="sub"><a href="#city-s4-road">Step 4 · Cut the road with a Boolean</a></li>
+    <li class="sub"><a href="#city-s5-sidewalk">Step 5 · The sidewalk band</a></li>
+    <li class="sub"><a href="#city-s6-lane">Step 6 · Driveways, footpaths and the walled lane</a></li>
+    <li class="sub"><a href="#city-s7-houses">Step 7 · Houses as textured boxes</a></li>
+    <li class="sub"><a href="#city-s8-court">Step 8 · The half court from Part 2</a></li>
+    <li class="sub"><a href="#city-s9-wall">Step 9 · A wall behind the hoop</a></li>
+    <li class="sub"><a href="#city-s10-theatre">Step 10 · The theatre from Part 6</a></li>
+    <li class="sub"><a href="#city-s11-car">Step 11 · The warmobile from Part 5</a></li>
+    <li class="sub"><a href="#city-s12-lamps">Step 12 · Lamp posts from a half profile</a></li>
+    <li class="sub"><a href="#city-s13-boxes">Step 13 · Carton boxes</a></li>
+    <li class="sub"><a href="#city-s14-night">Step 14 · The night</a></li>
+    <li class="sub"><a href="#city-s15-render">Step 15 · Cameras and render</a></li>
+    <li><a class="p8" href="../08-wheatgrass/index.html#wheat">Part 9 · Wheatgrass table</a></li>
+    <li><a href="../reference/index.html#fix">When something goes wrong</a></li>
+    <li><a href="../reference/index.html#keys">Shortcut sheet</a></li>
+    <li><a href="../reference/index.html#glossary">Glossary</a></li>
+  </ol>
+</nav>
+
+<main>
+<section id="city" class="part city">
+<div class="col">
+  <div class="eyebrow">Part 8 · Project 07</div>
+  <h2>City block: a P-shaped street at night</h2>
+  <div class="meta"><span><b>File</b> <span class="path">projects/07-city/city.blend</span></span><span><b>Output</b> 6 stills from 6 cameras</span><span><b>Engine</b> Cycles</span><span><b>Mesh</b> 67 objects, 11232 faces</span></div>
+  <p class="lede">A small low-poly neighbourhood on a floating slab, at night, lit by twelve lamp posts and a faint moon. The P-shaped street is cut into the slab with a Boolean, the houses are plain boxes that get all their detail from images, and three earlier projects move in: the half basketball court with a wall behind its hoop, the ancient theatre in the corner lot, and the warmobile parked at the curb.</p>
+</div>
+<figure class="wide"><img src="img/ct_cam01.jpg" width="1400" height="788" alt="Low-poly city block on a floating green slab at night: a P-shaped street with lamp-lit sidewalks, box houses with painted lit windows, a half court at the top and an ancient theatre in one corner" loading="lazy"><figcaption><span class="path">renders/Cam_01_Overview_South_West.png</span>. The whole block at night: the P-shaped street, nine box houses with lit windows, the walled lane, the court at the top, the theatre in the corner lot and the lamps around the street and on the court, the theatre and the warmobile.</figcaption></figure>
+<div class="grid2 wide">
+  <figure><img src="img/ct_cam02.jpg" width="900" height="506" alt="The block seen straight from above at night: the P-shaped street, the painted roofs, five driveways and footpaths running to the curb, the court and the half-round theatre" loading="lazy"><figcaption>Cam_02_Top_Plan: the houses facing the street square on, all 4.2 m apart, from house 5 round the top of the loop and down into the south-west corner.</figcaption></figure>
+  <figure><img src="img/ct_cam03.jpg" width="900" height="506" alt="Eye-level view up the street at night toward the loop, with lamp posts on both sides, houses and a starry sky" loading="lazy"><figcaption>Cam_03_Street_Eye_Level: walking up the street at night.</figcaption></figure>
+  <figure><img src="img/ct_cam04.jpg" width="900" height="506" alt="The dark half basketball court lit by two lamp posts at its front corners, its hoop in front of a plain grey wall and a ball on the floor" loading="lazy"><figcaption>Cam_04_Court_And_Wall: the court from Part 2, plain dark, with the wall behind its hoop and its own two lamps.</figcaption></figure>
+  <figure><img src="img/ct_cam05.jpg" width="900" height="506" alt="The ancient theatre in the corner lot at night, lit by three lamp posts on the lawn in front of its stage" loading="lazy"><figcaption>Cam_05_Theatre_Corner: the theatre from Part 6 in the large lot.</figcaption></figure>
+</div>
+
+<div class="col">
+  <h3 id="city-in-the-scene">What's in the scene</h3>
+  <p>Everything is in metres: <b>X</b> east, <b>Y</b> north, <b>Z</b> up. The block is a 72 × 92 m slab whose grass top sits at Z 0.15; the street is P-shaped, as in the references: a long loop with its stem coming down the loop's left side to the south edge. The plan is written down in <span class="path">projects/07-city/prompt.md</span>, and every number below lives in one place, <span class="path">scripts/layout.py</span>.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Collection</th><th>What it is</th><th>Built with</th></tr></thead>
+    <tbody>
+      <tr><td><code>Ground and Street</code></td><td>The slab with the road cut in, the sidewalk band, 5 driveways and footpaths, the walled lane</td><td>extrude + Boolean</td></tr>
+      <tr><td><code>Houses</code></td><td>9 houses</td><td>one box each, an image on every face</td></tr>
+      <tr><td><code>Basketball Half Court</code></td><td>The court floor (plain dark), the north hoop and the ball from Part 2, and a wall behind the hoop</td><td>Append, crop, scale; one box for the wall; parent to a turned empty</td></tr>
+      <tr><td><code>Ancient Theatre</code></td><td>The seven theatre meshes from Part 6</td><td>Append, parent to a turned empty</td></tr>
+      <tr><td><code>Warmobile</code></td><td>The Tumbler from Part 5</td><td>Append, scale from feet to metres</td></tr>
+      <tr><td><code>Moonlight</code></td><td>A faint cool sun standing in for the moon</td><td>Sun light</td></tr>
+      <tr><td><code>Lamp Posts</code></td><td>12 posts (5 along the street, 2 at the warmobile, 2 at the court, 3 at the theatre), each with a glowing disc and a spot light</td><td>half profile + Screw (spin)</td></tr>
+      <tr><td><code>Carton Boxes</code></td><td>5 boxes on the sidewalk</td><td>one box each, an image on every face</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="city-s1-file">Step 1 · New file, units, collections</h3>
+  <ol class="steps">
+    <li><b>File › New › General</b>, delete the cube, camera and light. Save as <span class="path">projects/07-city/city.blend</span>.</li>
+    <li><b>Scene</b> tab › Units: Metric, Unit Scale <span class="v">1.0</span>, Length Meters.</li>
+    <li>Make the collections from the table above, plus <code>Street Cutters</code> inside <code>Ground and Street</code> for the hidden Boolean shapes.</li>
+  </ol>
+
+  <h3 id="city-s2-layout">Step 2 · Read the references</h3>
+  <p>The two top views give the plan: a P-shaped street (a long loop with its stem down one side), a grass strip and a sidewalk following the curb, houses all around, driveways and footpaths only from the houses at the top of the loop and the one on its right (the grass strip on the left side runs unbroken), and a narrow lane between two walls in the middle of one side. The low-poly render gives the props (lamp posts and carton boxes) and the colours of the houses. The bridge in the first top view and the power poles, palms, bushes and white cars in the render are left out. Three spots are taken by earlier projects instead: the wall between the white house and the flat-roof house becomes the half court (with a wall behind its hoop, as in the render), the large building in the bottom-right corner becomes the theatre, and the blue car becomes the warmobile. The order of the houses comes from the second top view and their heights from the first one (the one with the bridge). Every house faces the street square on, 3 m behind the sidewalk, and they follow each other counter-clockwise from house 5 (beside the walled lane), round the top of the loop and down its left side into the south-west corner, with the same <span class="v">4.2</span> m gap between every pair of neighbours (the court with its wall counts as one).</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Part</th><th>Where (X, Y)</th><th>Size</th></tr></thead>
+    <tbody class="n">
+      <tr><td>Loop</td><td>X −13 … 13, half circles centred (0, −4) and (0, 15)</td><td>26 m across, radius 13</td></tr>
+      <tr><td>Stem</td><td>X −13 … −1, from the loop to the south edge</td><td>12 m wide</td></tr>
+      <tr><td>Grass strip, sidewalk</td><td>following the road edge</td><td>1.5 m, then 2 m</td></tr>
+      <tr><td>Walled lane</td><td>Y 0.5 … 3.5, X 16.3 … 36</td><td>3 m wide, walls 1.8 m</td></tr>
+      <tr><td>Half court</td><td>centre (−8.5, 37.8), turned 20.2°</td><td>6 × 9.6 m</td></tr>
+      <tr><td>Theatre</td><td>centre (18.5, −27), turned −90°, scale 1.7</td><td>about 20 × 34 m</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="city-s3-slab">Step 3 · The block slab</h3>
+  <ol class="steps">
+    <li>Add a Plane, <kbd>Tab</kbd>, and set its four corners to X ±36, Y ±46. Select the face and <kbd>E</kbd> <code>-1</code> to extrude it 1 m down, then move the whole mesh up so its top is at Z <span class="v">0.15</span>. Name it <code>Block_Slab</code>.</li>
+    <li>Materials: <b>Mat_Slab_Side</b> <span class="v">(0.40, 0.56, 0.32)</span> for the sides, <b>Mat_Grass</b> <span class="v">(0.47, 0.66, 0.36)</span> with a little Noise Texture multiplied in, assigned to the top face.</li>
+  </ol>
+
+  <h3 id="city-s4-road">Step 4 · Cut the road with a Boolean</h3>
+  <ol class="steps">
+    <li>Draw the road outline as one flat face, seen from above (Numpad <kbd>7</kbd>): up the stem's right side (X −1) from the south edge to where it meets the loop, round the bottom half circle (radius 13 about (0, −4)) to its east side, up the straight right side, over the top half circle (radius 13 about (0, 15)), and straight down the left side (X −13), which the loop and the stem share, back to the south edge. Let the two ends stick 1 m past the slab's south edge.</li>
+    <li><kbd>E</kbd> <code>2</code>: extrude it 2 m up from Z 0. Name it <code>Road_Cutter</code>, put it in <code>Street Cutters</code>, give it <b>Mat_Curb</b> on its sides and <b>Mat_Asphalt</b> <span class="v">(0.30, 0.27, 0.24)</span> on its bottom, Display As <b>Wire</b>, and turn off its render icon.</li>
+    <li>On <code>Block_Slab</code>: <b>Boolean</b> modifier, <b>Difference</b>, Object <code>Road_Cutter</code>, Solver <b>Exact</b>, Materials <b>Transfer</b>. The slab loses 0.15 m inside the outline: the floor of the cut is the asphalt at Z 0, and its 15 cm wall is the curb.</li>
+  </ol>
+  <aside class="why"><span class="tag">Why cut the road instead of building it</span><p>A street is lower than the land beside it. Cutting one outline out of the slab gives the road surface, the curb and the grass edge in one move, all perfectly lined up, and the cutter stays editable: move a point of the loop and the curb follows.</p></aside>
+
+  <h3 id="city-s5-sidewalk">Step 5 · The sidewalk band</h3>
+  <ol class="steps">
+    <li>Draw the same outline again, but pushed out by <span class="v">3.5</span> m (loop radius 16.5, stem sides at X −16.5 and 2.5), and extrude it from Z 0.10 to <span class="v">0.18</span>: 3 cm above the grass. Name it <code>Sidewalk</code>, material <b>Mat_Sidewalk</b>: Texture Coordinate (<b>Object</b>) › Mapping (Scale <span class="v">0.5, 0.5, 1</span>) › Image Texture <span class="path">sidewalk/sidewalk.png</span> (Extension <b>Repeat</b>) › Base Color, Roughness 0.9. The image is a 2 × 2 m tile of four 1 m concrete slabs with dark joints, grain, specks and faint stains, painted so its edges meet; Object coordinates repeat it every 2 m over the whole band without any UV unwrapping, which a Boolean result would make awkward.</li>
+    <li>Draw the outline pushed out by only <span class="v">1.5</span> m, extrude it through the sidewalk (Z −0.05 to 0.65), and use it as a <b>Boolean</b> Difference cutter on <code>Sidewalk</code>. What's left is a 2 m band that follows the curb, with the 1.5 m grass strip between them.</li>
+  </ol>
+
+  <h3 id="city-s6-lane">Step 6 · Driveways, footpaths and the walled lane</h3>
+  <p>Follow the second top view: only five houses have a way to the street. Each runs straight out of the front of its house, which faces the street square on, so it is as short as it can be (about 6.5 m), and each one stops at the curb.</p>
+  <ol class="steps">
+    <li>Draw each one as a flat four-sided shape from the house front to <b>1 m past the curb</b>, seen from above, and extrude it from Z 0.13 to <span class="v">0.174</span>. That's just under the sidewalk top (0.18), so the sidewalk runs on over it, while it covers the grass strip and breaks it there. <b>Mat_Driveway</b> <span class="v">(0.74, 0.72, 0.68)</span>.</li>
+    <li>On each one add a <b>Boolean</b> Difference with <code>Road_Cutter</code> (Exact). The end that pokes into the street is cut off exactly along the curb, so no path reaches into the road.</li>
+    <li><b>Lane</b>: a strip from the sidewalk (X 16.3) to the block edge, Y 0.5 to 3.5, between house 5 and the theatre, Z 0.13 to 0.175. On each long side, a wall 0.25 m thick and <span class="v">1.8</span> m high, extruded the same way. <b>Mat_Lane_Wall</b> <span class="v">(0.82, 0.80, 0.74)</span>.</li>
+  </ol>
+  <div class="tablewrap"><table>
+    <thead><tr><th>House</th><th>Kind</th><th>Width</th><th>Starts at</th><th>Runs</th></tr></thead>
+    <tbody>
+      <tr><td>1 Orange-brown</td><td>footpath</td><td class="n">1.4 m</td><td>the door, middle of the front</td><td>straight out of the front to the curb</td></tr>
+      <tr><td>2 White, pink trim</td><td>footpath</td><td class="n">1.4 m</td><td>the door, middle of the front</td><td>straight out of the front to the curb</td></tr>
+      <tr><td>3 Flat roof</td><td>driveway</td><td class="n">3.2 m</td><td>the garage door, 2.8 m left of the middle (seen from the street)</td><td>straight out of the front to the curb</td></tr>
+      <tr><td>4 Blue roof</td><td>footpath</td><td class="n">1.4 m</td><td>the door, middle of the front</td><td>straight out of the front to the curb</td></tr>
+      <tr><td>5 Orange two-story</td><td>footpath</td><td class="n">1.4 m</td><td>the door, middle of the front</td><td>straight out of the front to the curb</td></tr>
+      <tr><td>6 to 9 (left side)</td><td colspan="4">none: the grass strip runs unbroken, as in the reference</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="city-s7-houses">Step 7 · Houses as textured boxes</h3>
+  <p>Every house is one box: no insets, no extrusions. All the detail (windows, doors, garage doors, the eaves and the roof slopes) is painted into its five images.</p>
+  <ol class="steps">
+    <li>Add a Cube and give it the house's size: <b>frontage</b> along X, <b>depth</b> along Y, <b>height</b> along Z, standing on Z 0. Its front is the −Y face.</li>
+    <li>Material slots: <i>front</i>, <i>back</i>, <i>left</i>, <i>right</i>, <i>roof</i>, each an Image Texture (Extension <b>Extend</b>) into Base Color, Roughness 0.8. Assign each face its slot.</li>
+    <li>UV Editing: select each face on its own and <b>U › Reset</b>: the face fills the whole 0–1 square, so its image covers it exactly. Rotate the UVs if an image comes out sideways (the bottom of a facade image is the ground).</li>
+    <li>Place it at Z 0.15 with its front <span class="v">3</span> m behind the sidewalk, and turn it so its front faces the street square on: 90° on the straight left side, −90° on the right, and on the curve of the loop toward the loop's centre (the turns in the table below), so its path is as short as it can be.</li>
+    <li>Start with house 5 beside the walled lane, then place the others in order counter-clockwise (4, 3, the court, 2, 1, 6, 7, 8, 9): each one slides along until it is <span class="v">4.2</span> m from the one before it, measured between the nearest corners. That gap is the largest that still lets house 9 fit before the south edge. Check from above (Numpad <kbd>7</kbd>) that all the gaps are the same.</li>
+  </ol>
+</div>
+<figure class="wide" style="max-width:900px"><img src="img/ct_textures.jpg" width="900" height="180" alt="Sample painted textures: an orange two-story facade with painted lit and dark windows, a flat-roof house front with a garage door, a purple hip roof seen from above, the 2 m sidewalk tile of four concrete slabs, and a cardboard box side with printed arrows" loading="lazy"><figcaption>A few of the 50 painted images: two fronts, a hip roof seen from above, the sidewalk tile and a carton box side.</figcaption></figure>
+<div class="col">
+  <div class="tablewrap"><table>
+    <thead><tr><th>House</th><th>Centre (X, Y)</th><th>Frontage × depth × height</th><th>Turn (Z)</th><th>Roof drawn as</th></tr></thead>
+    <tbody>
+      <tr><td>1 Orange-brown, brown roof</td><td class="n">(−24, 14.3)</td><td class="n">10 × 9 × 4.2</td><td class="n">90°</td><td>gable</td></tr>
+      <tr><td>2 White, pink trim</td><td class="n">(−19.8, 29.4)</td><td class="n">8 × 10 × 5.2</td><td class="n">53.9°</td><td>gable</td></tr>
+      <tr><td>3 Flat roof, dark trim</td><td class="n">(7, 39)</td><td class="n">10.5 × 11 × 4.8</td><td class="n">−16.4°</td><td>flat, with parapet</td></tr>
+      <tr><td>4 Blue roof</td><td class="n">(19.7, 28.2)</td><td class="n">9 × 8.5 × 4.3</td><td class="n">−55.8°</td><td>gable</td></tr>
+      <tr><td>5 Orange two-story, grey-green roof</td><td class="n">(25, 11.5)</td><td class="n">13 × 11 × 7.6</td><td class="n">−90°</td><td>hip</td></tr>
+      <tr><td>6 Cream, purple roof</td><td class="n">(−23.5, 1.1)</td><td class="n">8 × 8 × 3.8</td><td class="n">90°</td><td>hip</td></tr>
+      <tr><td>7 Dark brown two-story</td><td class="n">(−25, −12.6)</td><td class="n">11 × 11 × 7.8</td><td class="n">90°</td><td>hip</td></tr>
+      <tr><td>8 Beige, brown roof</td><td class="n">(−23.5, −26.8)</td><td class="n">9 × 8 × 3.6</td><td class="n">90°</td><td>gable</td></tr>
+      <tr><td>9 White, grey roof</td><td class="n">(−23.8, −40)</td><td class="n">9 × 8.5 × 3.3</td><td class="n">90°</td><td>gable</td></tr>
+    </tbody>
+  </table></div>
+  <aside class="file"><span class="tag">In your file</span><p>The images are painted by <span class="path">scripts/textures.py</span> at 64 pixels per metre into <span class="path">assets/textures/houses/</span>: walls in the house's colour, a base band, an eave band in the roof colour with a shadow line under it, framed windows (about half of them painted warm yellow, as if lit), the door and any garage door on the front, and on the roof image the slopes of a hip or gable roof drawn as flat shades with shingle rows. The colours follow the low-poly render.</p></aside>
+  <aside class="why"><span class="tag">Only textures, no light</span><p>The houses give off no light of their own: each material is just its image into Base Color. A lit window is only yellow paint in the image, so it shows when a lamp or the moon lights the wall, like the rest of the facade.</p></aside>
+
+  <h3 id="city-s8-court">Step 8 · The half court from Part 2</h3>
+  <ol class="steps">
+    <li><b>File › Append</b>, open <span class="path">01-basketball/basketball_court.blend</span> › Object, and pick <code>Court_Floor</code>, <code>Basketball</code> and the nine <code>Hoop_North</code> objects (the empty and its parts). Leave the south hoop, the benches, towels and pennants behind.</li>
+    <li><b>Crop the floor</b> to its north half: Edit Mode, select the two south corners and move them to Y 0.</li>
+    <li><b>Scale</b> the floor uniformly by <span class="v">0.628</span> (12 / 19.12), then <b>crop its sides</b>: move the left and right corners in so only <span class="v">6</span> m across the hoop is left. Build it facing south (hoop to the north) around its centre at (−8.5, 37.8), Z 0.16; the end of Step 9 turns it as a whole.</li>
+    <li><b>Hoop at real size</b>: move the <code>Hoop_North</code> empty (its parts follow) so it keeps its real distance from the baseline, without scaling it. The rim stays at 3.05 m above the court.</li>
+    <li><b>Floor colour</b>: replace the floor's court-drawing material with a plain neutral dark one, <b>Mat_Court_Dark</b> <span class="v">(0.045, 0.048, 0.055)</span>, Roughness 0.6, with no image and no orange.</li>
+    <li><b>Ball</b>: clear its animation (Object › Animation › Clear Keyframes) and put it on the court at <span class="v">1.2 m right of the middle and 2 m in front of it</span> (it ends up at (−6.7, 36.3, 0.28)).</li>
+    <li>Image: copy <span class="path">basketball-ball.jpg</span> into <span class="path">07-city/assets/textures/court/</span> and repoint the ball's image there, so this project doesn't depend on the other folder.</li>
+  </ol>
+
+  <h3 id="city-s9-wall">Step 9 · A wall behind the hoop</h3>
+  <ol class="steps">
+    <li>As in the low-poly render, the court has one wall behind the hoop and no fence. Add a Cube, scale it to <span class="v">6.6 × 0.3 × 3.6</span> m (the court's 6 m plus 0.3 m each side), and place it just behind the hoop's pole (0.1 m behind the baseline), standing on the grass.</li>
+    <li>Material <b>Mat_Court_Wall</b> <span class="v">(0.42, 0.45, 0.48)</span>, Roughness 0.85: a plain grey wall that the backboard stands out against.</li>
+    <li><b>Turn the court</b> like a house: add an empty <code>Court_Root</code> at (−8.5, 37.8, 0), parent the floor, the hoop empty, the ball and the wall to it (Keep Transform), and rotate the empty <span class="v">20.2°</span> on Z, so the court's open end faces the loop square on.</li>
+  </ol>
+
+  <h3 id="city-s10-theatre">Step 10 · The theatre from Part 6</h3>
+  <ol class="steps">
+    <li>Append the seven meshes from <span class="path">05-ancient-theatre/epidaurus.blend</span>: Seating_Bowl, Orchestra_Floor, Thymele_Altar, Radial_Stairs, Retaining_Walls, Parodos_Gates, Skene_Ruins.</li>
+    <li>Add an empty <code>Theatre_Root</code> at (18.5, −27, 0.15), parent all seven to it, rotate the empty <span class="v">−90°</span> on Z (the stage, which faced −Y in Part 6, now faces the street to the west) and scale it by <span class="v">1.7</span>, so it fills the corner lot (X 15.5 … 35.5, Y −44 … −10) without wide empty lawns beside it.</li>
+  </ol>
+
+  <h3 id="city-s11-car">Step 11 · The warmobile from Part 5</h3>
+  <ol class="steps">
+    <li>Append <code>Tumbler_LowPoly</code> from <span class="path">04-warmobile/warmobile.blend</span>.</li>
+    <li>That file is in <b>feet</b> (1 unit = 1 ft), so scale the car by <span class="v">0.3048</span>: 9 × 15 × 4.5 units become 2.74 × 4.57 × 1.37 m.</li>
+    <li>Park it where the blue car was, by the curb at the top of the loop, near the court: location <span class="v">(5.78, 25.0, 0)</span>, Rotation Z <span class="v">240°</span>, nose along the curb.</li>
+  </ol>
+
+  <h3 id="city-s12-lamps">Step 12 · Lamp posts from a half profile</h3>
+  <p>Like the lamp-post photo: a tall slim pole with a flat disc head. Only half of its outline is drawn; spinning it around Z makes the round post.</p>
+  <ol class="steps">
+    <li>Front view, single vertex at the origin. Draw the profile as (radius, height): <span class="v">(0, 0)</span> <span class="v">(0.20, 0)</span> <span class="v">(0.20, 0.08)</span> <span class="v">(0.13, 0.13)</span> <span class="v">(0.10, 0.45)</span> <span class="v">(0.075, 0.55)</span> (base and sleeve), <span class="v">(0.065, 4.55)</span> <span class="v">(0.09, 4.62)</span> <span class="v">(0.09, 4.74)</span> <span class="v">(0.06, 4.80)</span> (pole and collar), <span class="v">(0.10, 4.86)</span> <span class="v">(0.52, 4.90)</span> <span class="v">(0.56, 4.94)</span> <span class="v">(0.55, 4.99)</span> <span class="v">(0.40, 5.03)</span> <span class="v">(0, 5.05)</span> (the disc head).</li>
+    <li><b>Screw</b> modifier: Axis Z, Angle 360°, Screw 0, Steps <span class="v">16</span>, Merge on, Smooth Shading off. Material <b>Mat_Lamp_Metal</b>, near-black metal.</li>
+    <li>Glow: a circle face, radius <span class="v">0.47</span>, just under the head (Z 4.885, facing down), with an Emission material <span class="v">(1.0, 0.78, 0.50)</span>, Strength <span class="v">40</span>.</li>
+    <li>Light: a <b>Spot</b> light at Z 4.86 pointing straight down, <span class="v">2500 W</span>, Color <span class="v">(1.0, 0.74, 0.46)</span>, Spot Size <span class="v">150°</span>, Blend 0.6, Radius 0.35, shadows on. Parent the glow and the light to the post.</li>
+    <li><b>Street lamps</b>: make 5 posts (<kbd>Alt</kbd>+<kbd>D</kbd>, linked copies) along the middle of the grass strip: <span class="v">(−0.2, −31.6)</span>, <span class="v">(12.1, −10.5)</span>, <span class="v">(−9.4, 25)</span>, <span class="v">(−13.8, −2.7)</span>, <span class="v">(−13.8, −31.6)</span>. Keep every post off the driveways and footpaths: if one lands on a path, slide it along the strip until it is clear.</li>
+    <li><b>Feature lamps</b>: 7 more posts, each with a <span class="v">3000 W</span> spot, Spot Size <span class="v">120°</span>, tilted so its beam falls on what it lights (a Damped Track to a target, or rotate the light by hand):
+      <ul>
+        <li>warmobile: <span class="v">(6.9, 26.9)</span> right at the car and <span class="v">(9.6, 24.9)</span> a little further along the curb, both aimed at the car, which would otherwise disappear into the night;</li>
+        <li>court: <span class="v">(−11.8, 33.6)</span> and <span class="v">(−3.3, 36.7)</span>, just outside its front corners, aimed at the middle of the floor;</li>
+        <li>theatre: <span class="v">(6, −21)</span>, <span class="v">(6, −29)</span> and <span class="v">(6, −37)</span> on the lawn in front of the stage, aimed at the orchestra (18.5, −27).</li>
+      </ul></li>
+  </ol>
+
+  <h3 id="city-s13-boxes">Step 13 · Carton boxes</h3>
+  <ol class="steps">
+    <li>Each box is a cube scaled to about 0.5–0.7 × 0.4–0.5 × 0.4 m, with three materials: <i>side</i> (the long faces), <i>end</i> (the short faces) and <i>top</i> (top and bottom), each an Image Texture from <span class="path">assets/textures/boxes/</span>. UV each face to the full 0–1 square, as for the houses.</li>
+    <li>Set 5 of them on the sidewalk, turned a little against the curb: at about <span class="v">(1.5, −24.6)</span>, <span class="v">(15.5, 0)</span>, <span class="v">(0.1, 30.5)</span>, <span class="v">(−15.5, 7.4)</span> and <span class="v">(−15.5, −24.6)</span>, Z 0.18.</li>
+  </ol>
+
+  <h3 id="city-s14-night">Step 14 · The night</h3>
+  <ul>
+    <li><b>World</b>: Texture Coordinate (Generated) › Mapping (Rotation Z <span class="v">180°</span>) › Environment Texture <span class="path">sky/night_sky.png</span> › Background, Strength <span class="v">0.9</span>. The painted sky goes from near-black navy overhead to a lighter blue at the horizon, with a faint warm town glow along it, scattered stars and a dark ground below the horizon.</li>
+    <li><b>Moonlight</b>: a Sun light, Strength <span class="v">0.3</span>, Color <span class="v">(0.62, 0.72, 1.0)</span>, Angle 0.6°, high from the south-west. It's only there so the roofs and walls away from the lamps still read; the cool blue against the warm lamps sets the night mood.</li>
+    <li>The real light comes from the twelve lamps (Step 12): warm pools on the road, the sidewalk and the grass, and the court, the theatre and the warmobile each lit by their own. Nothing else gives off light: the houses only have their painted textures.</li>
+  </ul>
+
+  <h3 id="city-s15-render">Step 15 · Cameras and render</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Camera</th><th>Location</th><th>Looks at</th><th>Lens</th><th>F-stop</th></tr></thead>
+    <tbody>
+      <tr><td>Cam_01_Overview_South_West</td><td class="n">(−58, −94, 62)</td><td class="n">(0, 2, 0)</td><td class="n">35</td><td class="n">11</td></tr>
+      <tr><td>Cam_02_Top_Plan</td><td class="n">(0, 0, 140), turned 90°</td><td>straight down</td><td class="n">35</td><td class="n">16</td></tr>
+      <tr><td>Cam_03_Street_Eye_Level</td><td class="n">(−7, −42, 1.7)</td><td class="n">(−3, 18, 2.6)</td><td class="n">32</td><td class="n">8</td></tr>
+      <tr><td>Cam_04_Court_And_Wall</td><td class="n">(−2.3, 26.7, 3.6)</td><td class="n">(−8.7, 38.3, 1.8)</td><td class="n">26</td><td class="n">5.6</td></tr>
+      <tr><td>Cam_05_Theatre_Corner</td><td class="n">(−2, −10, 11)</td><td class="n">(18.5, −27, 1)</td><td class="n">26</td><td class="n">8</td></tr>
+      <tr><td>Cam_06_Warmobile_Lamp</td><td class="n">(0.5, 17, 1.4)</td><td class="n">(5.8, 25, 1.6)</td><td class="n">32</td><td class="n">2.8</td></tr>
+    </tbody>
+  </table></div>
+  <ol class="steps">
+    <li>Each camera gets a focus empty at the point it looks at (or just in front), Depth of Field on. Keep them in <code>Render Cameras</code> › <code>Camera Focus Targets</code>.</li>
+    <li>Render tab: <b>Cycles</b>, GPU, Noise Threshold <span class="v">0.015</span>, Max Samples <span class="v">192</span>, Denoise on, Max Bounces 12, Transparent Bounces <span class="v">16</span>. Color Management: AgX, <b>Punchy</b>, Exposure <span class="v">1.0</span>.</li>
+    <li>Output 1920 × 1080 PNG, one image per camera into <span class="path">07-city/renders/</span>. Before re-rendering after a change, move the old set into a version folder, as in the other projects: <span class="path">renders/v1_keyhole_street/</span> holds the first renders (a round cul-de-sac, eight houses, a wider court and a smaller theatre), <span class="path">renders/v2_p_street_dusk/</span> the second (the P street at dusk, with the fenced court), <span class="path">renders/v3_night_glowing_windows/</span> the third (the first night version, whose windows still gave off light), and <span class="path">renders/v4_textured_equal_gaps/</span> the fourth (3 m gaps, the houses not yet turned to the street).</li>
+  </ol>
+  <aside class="file"><span class="tag">In your file</span><p>The scripts in <span class="path">07-city/scripts/</span> rebuild everything in order: <span class="path">textures.py</span> (all 50 images), <span class="path">build_city.py</span> (slab, street, sidewalk, lane, houses, driveways), <span class="path">import_projects.py</span> (court and its wall, turned; theatre; warmobile), <span class="path">props.py</span> (lamps and boxes), <span class="path">studio.py</span> (night sky, moonlight, cameras) and <span class="path">render.py</span>. They all read <span class="path">layout.py</span>.</p></aside>
+</div>
+<figure class="wide" style="max-width:900px"><img src="img/ct_cam06.jpg" width="900" height="506" alt="Low view of the dark warmobile parked at the curb under two lamp posts at night, the flat-roof house with its garage behind it" loading="lazy"><figcaption>Cam_06_Warmobile_Lamp: the warmobile parked where the blue car stood in the reference, under its two lamps.</figcaption></figure>
+<div class="col">
+  <h4>Check your result</h4>
+  <ul class="checklist">
+    <li>The P-shaped road is cut into the slab, so its edge is a 15 cm curb; a 1.5 m grass strip and a 2 m sidewalk of textured concrete slabs follow it all the way round. Five short driveways and footpaths run straight out of their houses, cross the grass strip and stop exactly at the curb; none touches another, a house or the sidewalk's top.</li>
+    <li>A paved lane between two 1.8 m walls runs from the sidewalk to the east edge.</li>
+    <li>All 9 houses are single boxes in the low-poly render's colours, in the reference order and at the reference heights, each facing the street square on, 3 m behind the sidewalk, with the same 4.2 m gap between every pair of neighbours from house 5 round to the south-west corner; every face shows its own painted image and nothing is extruded.</li>
+    <li>The half court is cropped to 6 m wide and turned to face the street, plain dark with no image, with one real-size hoop, a grey wall behind it, the ball resting on the floor and two lamps on it.</li>
+    <li>The theatre fills the south-east corner at 1.7× with its stage facing the street and three lamps on it; the warmobile is car-sized, parked at the curb under two lamps.</li>
+    <li>It is night: a starry sky, faint moonlight, twelve spun lamp posts (2500 W along the street, 3000 W on the features) lighting it with soft-shadowed pools; the houses give off no light, their lit windows are only painted. Five textured carton boxes sit on the sidewalk.</li>
+    <li>No bridge, power poles, palm trees, bushes or white cars.</li>
+  </ul>
+</div>
+</section>
+</main>
+</div>
+</body>
+</html>

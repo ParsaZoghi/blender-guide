@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Figurehead · Eight Scenes in Blender</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/guide.css">
+<script src="../assets/guide.js" defer></script>
+</head>
+<body>
+<div class="shell">
+<nav class="toc" aria-label="Chapters">
+  <h2>Chapters</h2>
+  <ol>
+    <li><a href="../index.html#start">How to use this guide</a></li>
+    <li><a href="../foundations/index.html#foundations">Part 1 · Foundations</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-interface">The interface</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-navigate">Moving around</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-space">3D space and units</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-objects">Objects and collections</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-transform">Move, rotate, scale</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-mesh">Meshes and Edit Mode</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-primitives">Primitives</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-modifiers">Modifiers</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-curves">Curves</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-materials">Materials and nodes</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-uv">UV maps</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-light">Lighting</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-camera">Cameras</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-render">Rendering</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-anim">Animation</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-files">Files and habits</a></li>
+    <li><a class="p1" href="../01-basketball/index.html#court">Part 2 · Basketball court</a></li>
+    <li><a class="p2" href="../02-clothes/index.html#bench">Part 3 · Team benches</a></li>
+    <li><a class="p3" href="../03-fruits/index.html#fruits">Part 4 · Fruit table</a></li>
+    <li><a class="p4" href="../04-warmobile/index.html#warmobile">Part 5 · Warmobile</a></li>
+    <li><a class="p5" href="../05-ancient-theatre/index.html#theatre">Part 6 · Ancient Theatre</a></li>
+    <li><a class="p6" href="#figurehead">Part 7 · Figurehead</a></li>
+    <li class="sub"><a href="#figurehead-in-the-scene">What's in the scene</a></li>
+    <li class="sub"><a href="#figurehead-s1-file">Step 1 · New file, metric units, collections</a></li>
+    <li class="sub"><a href="#figurehead-s2-materials">Step 2 · A dark palette</a></li>
+    <li class="sub"><a href="#figurehead-s3-technique">Step 3 · The technique: lofting slices</a></li>
+    <li class="sub"><a href="#figurehead-s4-hull">Step 4 · Six hull slices</a></li>
+    <li class="sub"><a href="#figurehead-s5-bridge">Step 5 · Bridge, cap and mirror the hull</a></li>
+    <li class="sub"><a href="#figurehead-s6-deck">Step 6 · Inset and extrude the deck</a></li>
+    <li class="sub"><a href="#figurehead-s7-bow">Step 7 · Flat bow, flat back</a></li>
+    <li class="sub"><a href="#figurehead-s8-blueprints">Step 8 · Orthographic views</a></li>
+    <li class="sub"><a href="#figurehead-s9-slices">Step 9 · Draw one half</a></li>
+    <li class="sub"><a href="#figurehead-s10-loft">Step 10 · Surface and flat back</a></li>
+    <li class="sub"><a href="#figurehead-s11-horn">Step 11 · Colour it</a></li>
+    <li class="sub"><a href="#figurehead-s12-rig">Step 12 · Mast, two yards, cloth sail</a></li>
+    <li class="sub"><a href="#figurehead-s13-wheel">Step 13 · The steering wheel</a></li>
+    <li class="sub"><a href="#figurehead-s14-scale">Step 14 · Scale and mount</a></li>
+    <li class="sub"><a href="#figurehead-s15-bottle">Step 15 · The bottle</a></li>
+    <li class="sub"><a href="#figurehead-s16-glass">Step 16 · Simple glass</a></li>
+    <li class="sub"><a href="#figurehead-s14-check">Step 17 · Check every object</a></li>
+    <li class="sub"><a href="#figurehead-s15-sets">Step 18 · Studio set and sky set</a></li>
+    <li class="sub"><a href="#figurehead-s16-render">Step 19 · Cameras and render</a></li>
+    <li><a class="p7" href="../07-city/index.html#city">Part 8 · City block</a></li>
+    <li><a class="p8" href="../08-wheatgrass/index.html#wheat">Part 9 · Wheatgrass table</a></li>
+    <li><a href="../reference/index.html#fix">When something goes wrong</a></li>
+    <li><a href="../reference/index.html#keys">Shortcut sheet</a></li>
+    <li><a href="../reference/index.html#glossary">Glossary</a></li>
+  </ol>
+</nav>
+
+<main>
+<section id="figurehead" class="part figurehead">
+<div class="col">
+  <div class="eyebrow">Part 7 · Project 06</div>
+  <h2>Figurehead: a black ship in a bottle</h2>
+  <div class="meta"><span><b>File</b> <span class="path">projects/06-figurehead/figurehead.blend</span> (ship), <span class="path">unicorn.blend</span> (figurehead)</span><span><b>Output</b> 6 stills in the bottle, 2 of the ship, 2 of the bottle, 6 of the unicorn</span><span><b>Engine</b> Cycles</span><span><b>Mesh</b> 15 objects, 7492 faces (6360 in the sail)</span></div>
+  <p class="lede">A low-poly sailing ship in dark colours, 23 m long, with a black papercraft unicorn on its bow, inside a low-poly glass bottle closed with a cork. The hull is cross-section lofted: a few flat outlines drawn in the front view, stacked side by side like slices of bread, and joined with quads into one smooth low-poly shape whose front half mirrors its back half. The unicorn is modelled point by point over five orthographic views, one half only. An inset and an extrude make the deck, lathes turn out the mast, the yards and the steering wheel, and the sail is a cloth simulation held to two yards at eight points each. The bottle is one line, half of its section, spun around an axis.</p>
+</div>
+<figure class="wide"><img src="img/fh_cam01.jpg" width="1400" height="788" alt="A dark low-poly sailing ship with a burgundy sail inside a faceted clear glass bottle with a cork, lying on its side on a pale studio floor" loading="lazy"><figcaption><span class="path">renders/Cam_01_Studio_Front_34.png</span>. The ship rests with its keel on the bottle's lowest facet, its bow and the unicorn toward the neck.</figcaption></figure>
+<div class="grid2 wide">
+  <figure><img src="img/fh_cam02.jpg" width="900" height="506" alt="Side view of the bottle with the ship inside: the long hull, the mast and the edge-on sail, the bottle neck at the right" loading="lazy"><figcaption>Cam_02_Studio_Side_Profile: the bottle's profile, and the ship inside it.</figcaption></figure>
+  <figure><img src="img/fh_cam03.jpg" width="900" height="506" alt="Close-up of the black faceted unicorn with a grey mane, red eye and golden horn on the dark bow" loading="lazy"><figcaption>Cam_03_Studio_Figurehead: black, grey, red and gold. This camera stands inside the bottle.</figcaption></figure>
+  <figure><img src="img/fh_cam04.jpg" width="900" height="506" alt="The bottle with the ship seen from low down against a dark stormy night sky with forked lightning and slanted rain" loading="lazy"><figcaption>Cam_04_Sky_Low_Hero: the sky set, a painted night storm lit by cold sun lamps.</figcaption></figure>
+  <figure><img src="img/fh_cam05.jpg" width="900" height="506" alt="The bottle from behind, against the storm: the stern, the deck and the steering wheel through its base" loading="lazy"><figcaption>Cam_05_Sky_Stern_34: the deck and the wheel, seen through the base of the bottle.</figcaption></figure>
+  <figure><img src="img/sh_cam07.jpg" width="900" height="506" alt="The dark ship with its burgundy sail without the bottle" loading="lazy"><figcaption><span class="path">renders/ship/Cam_07_Ship_Front_34.png</span>: the ship on its own.</figcaption></figure>
+  <figure><img src="img/bo_cam09.jpg" width="900" height="506" alt="The empty low-poly glass bottle" loading="lazy"><figcaption><span class="path">renders/bottle/Cam_09_Bottle_34.png</span>: the bottle on its own.</figcaption></figure>
+</div>
+
+<div class="col">
+  <h3 id="figurehead-in-the-scene">What's in the scene</h3>
+  <p>Everything is in metres. The ship runs along <b>X</b> with the bow toward <b>+X</b>, <b>Z</b> is up, and the keel sits on Z 0. Ship parts live in a <code>Ship</code> collection, the unicorn in <code>Figurehead</code> and the bottle in <code>Bottle</code>. The ship is drawn 14.6 m long (the numbers in Steps 4 to 13) and scaled up by 1.6 in Step 14; the sizes in this table are the final ones. The plan for the whole project is written down first in <span class="path">projects/06-figurehead/prompt.md</span>; every step below follows it.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Object</th><th>What it is</th><th>Built with</th><th>Material</th></tr></thead>
+    <tbody>
+      <tr><td><code>Hull</code></td><td>The hull, 23.4 × 7.4 × 5.8 m: its front half mirrors its back half, with a small flat bow face, and the deck and bulwarks are inset into its top</td><td>6 lofted XZ slices + Mirror (applied), top inset and extruded down; 242 quads, Shade Auto Smooth</td><td>Hull Wood; Deck Wood on the deck and the inside of the bulwarks</td></tr>
+      <tr><td><code>Mast</code>, <code>Yard</code>, <code>Yard_Lower</code></td><td>The mast, 13.3 m, and the two spars across it at the top and the foot of the sail</td><td>profile + Screw (lathe)</td><td>Spar Wood</td></tr>
+      <tr><td><code>Sail</code></td><td>One square sail between the two yards, held at 8 points on each, bellied forward</td><td>fine cloth simulation (8 + 8 pins, collision, wind), frozen, + Solidify</td><td>Sail Canvas</td></tr>
+      <tr><td><code>Wheel_Rim</code>, <code>Wheel_Hub</code>, 4 × <code>Wheel_Spoke</code>, <code>Wheel_Axle</code>, <code>Wheel_Pedestal</code></td><td>The steering wheel near the stern, its back to the bow</td><td>lathes, cylinders, a box</td><td>Spar Wood</td></tr>
+      <tr><td><code>Figurehead_Unicorn</code></td><td>The whole unicorn in one mesh: head, neck, mane, ears, horn, eyes and a flat back, 2.6 m tall</td><td>75 points drawn over orthographic views + Mirror</td><td>Unicorn Black, Mane Grey, Eye Red, Horn Gold</td></tr>
+      <tr><td><code>Bottle</code></td><td>The glass bottle, 44.5 m long and 18.9 m across, with a 0.2 m thick wall</td><td>a 24-point half profile + Screw, 16 steps</td><td>Bottle Glass</td></tr>
+      <tr><td><code>Bottle_Cork</code></td><td>The cork in its mouth</td><td>an 8-point half profile + Screw, 16 steps</td><td>Cork</td></tr>
+    </tbody>
+  </table></div>
+  <aside class="why"><span class="tag">Why build from slices</span><p>A hull is hard to push out of a cube, but easy to <i>draw</i>: looked at from the side, it is just an outline. Cross-section lofting keeps that drawing. You draw the outline in the middle, draw smaller outlines further out to the side, and let Blender join them. Every slice is flat, so it is easy to check against a drawing, and the faces that join two slices fold like paper, which matches the papercraft unicorn. It's the same idea as 3ds Max's cross-section and surface splines, done here with Bridge Edge Loops.</p></aside>
+
+  <h3 id="figurehead-s1-file">Step 1 · New file, metric units, collections</h3>
+  <ol class="steps">
+    <li><b>File › New › General</b>, delete the default cube, camera and light (<kbd>A</kbd>, <kbd>X</kbd>). Save as <span class="path">projects/06-figurehead/figurehead.blend</span>.</li>
+    <li><b>Scene</b> tab › <b>Units</b>: Unit System <b>Metric</b>, Unit Scale <span class="v">1.0</span>, Length <b>Meters</b>.</li>
+    <li>In the Outliner make the collections: <code>Ship</code>, a <code>Ship Helpers</code> collection inside it, and two more, <code>Figurehead</code> and <code>Bottle</code>. The unicorn is modelled in its own file, <span class="path">unicorn.blend</span> (Step 8), and brought into this one in Step 14.</li>
+  </ol>
+
+  <h3 id="figurehead-s2-materials">Step 2 · A dark palette</h3>
+  <p>Black and near-black everywhere, with three accents: a burgundy sail, a golden horn and red eyes. The blacks are not all the same: the hull is a warm ebony, the spars a cool charcoal and the unicorn a satin black, so the parts stay apart. Every material is just a Principled BSDF with a colour and a roughness, no texture. Set <b>Viewport Display</b> › Color to the same Base Color for each.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Material</th><th>Base Color</th><th>Roughness</th><th>Metallic</th><th>Used on</th></tr></thead>
+    <tbody>
+      <tr><td>Mat_Hull_Wood</td><td class="n">(0.017, 0.010, 0.008)</td><td class="n">0.5</td><td class="n">0</td><td>hull: ebony</td></tr>
+      <tr><td>Mat_Deck_Wood</td><td class="n">(0.050, 0.027, 0.017)</td><td class="n">0.65</td><td class="n">0</td><td>deck and the inside of the bulwarks: dark walnut</td></tr>
+      <tr><td>Mat_Spar_Wood</td><td class="n">(0.022, 0.021, 0.021)</td><td class="n">0.5</td><td class="n">0</td><td>mast, yards, wheel: charcoal</td></tr>
+      <tr><td>Mat_Sail_Canvas</td><td class="n">(0.046, 0.004, 0.006)</td><td class="n">0.85</td><td class="n">0</td><td>sail: burgundy</td></tr>
+      <tr><td>Mat_Unicorn_Black</td><td class="n">(0.010, 0.010, 0.012)</td><td class="n">0.55</td><td class="n">0</td><td>unicorn head, neck, ears, back</td></tr>
+      <tr><td>Mat_Unicorn_Mane_Grey</td><td class="n">(0.110, 0.113, 0.122)</td><td class="n">0.75</td><td class="n">0</td><td>mane</td></tr>
+      <tr><td>Mat_Unicorn_Eye_Red</td><td class="n">(0.700, 0.008, 0.006)</td><td class="n">0.3</td><td class="n">0</td><td>eyes; Emission of the same colour, Strength 0.5</td></tr>
+      <tr><td>Mat_Unicorn_Horn_Gold</td><td class="n">(0.860, 0.560, 0.150)</td><td class="n">0.28</td><td class="n">1</td><td>horn</td></tr>
+      <tr><td>Mat_Cork</td><td class="n">(0.160, 0.085, 0.035)</td><td class="n">0.9</td><td class="n">0</td><td>cork</td></tr>
+    </tbody>
+  </table></div>
+  <p>Specular IOR Level is <span class="v">0.3</span> on all of them. The glass of the bottle has its own step, Step 16.</p>
+
+  <h3 id="figurehead-s3-technique">Step 3 · The technique: lofting slices</h3>
+  <p>Every lofted part in this project is made with the same five moves. Learn them once on a scrap object, then use them for the hull.</p>
+  <ol class="steps">
+    <li><b>Draw the middle slice in the front view.</b> Hover over the 3D view and press Numpad <kbd>1</kbd>: you now look along +Y at the <b>XZ plane</b>. Add a Plane, <kbd>Tab</kbd>, select all and <kbd>M</kbd> › <b>At Center</b> to keep one vertex. Type its position in the Sidebar (<kbd>N</kbd>), then <kbd>E</kbd> and click (or type the next position) for each point, going once around the outline. Finish by selecting the last and the first vertex and pressing <kbd>F</kbd> to close the edge loop. Don't fill it with a face.</li>
+    <li><b>Copy it out to the side.</b> Select the whole loop, <kbd>Shift</kbd>+<kbd>D</kbd> <kbd>Y</kbd> and type the next slice's Y. Then move its vertices to the new slice's shape. Duplicating keeps the vertex count and order, so vertex 5 of one slice is still the same feature (the bow, the keel…) on the next.</li>
+    <li><b>Bridge neighbouring slices.</b> Select two neighbouring loops (<kbd>Alt</kbd>+click one, <kbd>Shift</kbd>+<kbd>Alt</kbd>+click the other) and <b>Edge › Bridge Edge Loops</b>. Each pair of matching vertices becomes the corner of a quad. Work out along Y: slice 1 to 2, 2 to 3, and so on.</li>
+    <li><b>Close the outermost slice with quads.</b> Don't fill its whole loop with <kbd>F</kbd>: that makes one face with as many sides as the loop has points. Instead select two neighbouring points on the top of the loop and the two points facing them on the bottom, press <kbd>F</kbd>, and repeat along the loop, so a row of quads closes the side. Leave the middle slice (Y 0) open; the mirror closes it.</li>
+    <li><b>Mirror and smooth.</b> Object Mode. Add a <b>Mirror</b> modifier: Axis <b>Y</b> only, <b>Clipping</b> and <b>Merge</b> on (distance <span class="v">0.001</span>), so the middle slice is welded to its twin. Then right-click › <b>Shade Auto Smooth</b> and set its angle to <span class="v">30°</span>: the faces shade smoothly into each other and only edges sharper than 30° (the rail, the rim, the deck) stay crisp. The mesh stays low-poly and every face stays a simple quad.</li>
+  </ol>
+  <aside class="why"><span class="tag">Why every slice needs the same vertices in the same order</span><p>Bridge Edge Loops joins vertex <i>n</i> of one loop to vertex <i>n</i> of the next. If both loops list the same features in the same order (rail, stem, keel, transom), every quad runs straight across the hull. If the counts differ, Blender has to fill the gap with triangles and the surface twists. Copying a slice with <kbd>Shift</kbd>+<kbd>D</kbd> and only <i>moving</i> its points is the easiest way to keep the order.</p></aside>
+</div>
+<div class="col">
+
+  <h3 id="figurehead-s4-hull">Step 4 · Six hull slices</h3>
+  <p>The finished ship is drawn in five true orthographic views, <span class="path">ship-reference_*.jpg</span> (side, front, back, top, bottom, all 30 m across), and on three drafting sheets with a 1 m grid, <span class="path">blueprint_ship_*.jpg</span>, all in <span class="path">assets/reference</span>. They show the final size; divide by 1.6 for the size you draw at.</p>
+</div>
+<div class="grid2 wide">
+  <figure><img src="img/sref_side.jpg" width="900" height="672" alt="Orthographic side view of the dark ship" loading="lazy"><figcaption>ship-reference_side.jpg</figcaption></figure>
+  <figure><img src="img/sref_front.jpg" width="900" height="672" alt="Orthographic front view of the ship" loading="lazy"><figcaption>ship-reference_front.jpg</figcaption></figure>
+  <figure><img src="img/sref_top.jpg" width="900" height="672" alt="Orthographic top view of the ship" loading="lazy"><figcaption>ship-reference_top.jpg</figcaption></figure>
+  <figure><img src="img/bp_ship_side.jpg" width="960" height="640" alt="Line drawing of the ship's side on a 1 metre grid" loading="lazy"><figcaption>blueprint_ship_side.jpg</figcaption></figure>
+  <figure><img src="img/bp_ship_front.jpg" width="960" height="640" alt="Line drawing of the ship's front on a 1 metre grid" loading="lazy"><figcaption>blueprint_ship_front.jpg</figcaption></figure>
+  <figure><img src="img/bp_ship_top.jpg" width="960" height="640" alt="Line drawing of the ship from above on a 1 metre grid" loading="lazy"><figcaption>blueprint_ship_top.jpg</figcaption></figure>
+</div>
+<div class="col">
+
+  <p>The hull has 6 slices, at Y <span class="v">0</span>, <span class="v">0.38</span>, <span class="v">1.0</span>, <span class="v">1.6</span>, <span class="v">2.05</span> and <span class="v">2.3</span>. Each has 16 points, in this order: 8 along the rail from the stern to the bow, 3 down the bow (a point under the rail, the knuckle, the forefoot), 2 along the keel, the heel, and 2 up the stern (the knuckle and a point under the rail). The bow's three points mirror the stern's three and the rail points are spaced the same from both ends, so if you cut the hull in two across the middle, the <b>front half is a mirror image of the back half</b>. The middle slice is the full keel profile. Seen from the side, both ends drop from the rail to a <b>knuckle</b> 0.35 m in, then run in one long slope to the keel; seen from above, both ends curve in by the same 1.1 m toward the widest slice. The one difference is at the bow: in the two inner slices (Y 0 and 0.38) the point under the rail is <b>straight below the rail at X 7.4</b>, at Z 2.0 (the bold values), so the quads between them form one small flat bow face, 0.76 m wide and 1.6 m high: just big enough for the figurehead. Further out, the slices get shorter, shallower (the bottom rises) and keep the same rail height, so the rail line (the <i>sheer</i>) climbs toward bow and stern on every slice.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Point</th><th>Y 0</th><th>Y 0.38</th><th>Y 1.0</th><th>Y 1.6</th><th>Y 2.05</th><th>Y 2.3</th></tr></thead>
+    <tbody class="n">
+      <tr><td>0</td><td>rail, stern</td><td>−7.20, 3.44</td><td>−7.18, 3.44</td><td>−7.02, 3.42</td><td>−6.70, 3.38</td><td>−6.35, 3.34</td><td>−6.10, 3.31</td></tr>
+      <tr><td>1</td><td>rail</td><td>−5.74, 3.27</td><td>−5.72, 3.27</td><td>−5.59, 3.25</td><td>−5.34, 3.23</td><td>−5.05, 3.20</td><td>−4.86, 3.18</td></tr>
+      <tr><td>2</td><td>rail</td><td>−3.70, 3.10</td><td>−3.68, 3.10</td><td>−3.58, 3.09</td><td>−3.42, 3.08</td><td>−3.24, 3.07</td><td>−3.12, 3.06</td></tr>
+      <tr><td>3</td><td>rail</td><td>−1.21, 3.00</td><td>−1.20, 3.00</td><td>−1.15, 3.00</td><td>−1.09, 3.00</td><td>−1.04, 3.00</td><td>−1.02, 3.00</td></tr>
+      <tr><td>4</td><td>rail</td><td>1.41, 3.04</td><td>1.42, 3.04</td><td>1.43, 3.04</td><td>1.38, 3.03</td><td>1.29, 3.03</td><td>1.22, 3.03</td></tr>
+      <tr><td>5</td><td>rail</td><td>3.90, 3.19</td><td>3.90, 3.20</td><td>3.87, 3.19</td><td>3.71, 3.18</td><td>3.49, 3.16</td><td>3.32, 3.15</td></tr>
+      <tr><td>6</td><td>rail</td><td>5.94, 3.42</td><td>5.94, 3.42</td><td>5.88, 3.41</td><td>5.62, 3.38</td><td>5.30, 3.34</td><td>5.06, 3.31</td></tr>
+      <tr><td>7</td><td>rail, bow</td><td><b>7.40, 3.63</b></td><td><b>7.40, 3.63</b></td><td>7.31, 3.62</td><td>6.99, 3.57</td><td>6.59, 3.51</td><td>6.30, 3.47</td></tr>
+      <tr><td>8</td><td>bow, under the rail</td><td><b>7.40, 2.00</b></td><td><b>7.40, 2.00</b></td><td>7.03, 2.20</td><td>6.71, 2.44</td><td>6.31, 2.70</td><td>6.02, 2.87</td></tr>
+      <tr><td>9</td><td>bow knuckle</td><td>7.33, 1.63</td><td>7.33, 1.67</td><td>6.96, 1.85</td><td>6.64, 2.16</td><td>6.24, 2.50</td><td>5.95, 2.72</td></tr>
+      <tr><td>10</td><td>forefoot</td><td>5.60, 0</td><td>5.81, 0.06</td><td>6.07, 0.40</td><td>6.10, 1.02</td><td>5.95, 1.67</td><td>5.80, 2.10</td></tr>
+      <tr><td>11</td><td>keel</td><td>1.93, 0</td><td>2.01, 0.06</td><td>2.12, 0.40</td><td>2.13, 1.02</td><td>2.06, 1.67</td><td>2.00, 2.10</td></tr>
+      <tr><td>12</td><td>keel</td><td>−1.73, 0</td><td>−1.79, 0.06</td><td>−1.83, 0.40</td><td>−1.84, 1.02</td><td>−1.82, 1.67</td><td>−1.80, 2.10</td></tr>
+      <tr><td>13</td><td>heel</td><td>−5.40, 0</td><td>−5.59, 0.06</td><td>−5.79, 0.40</td><td>−5.81, 1.02</td><td>−5.70, 1.67</td><td>−5.60, 2.10</td></tr>
+      <tr><td>14</td><td>stern knuckle</td><td>−6.85, 1.55</td><td>−6.83, 1.58</td><td>−6.67, 1.76</td><td>−6.35, 2.08</td><td>−6.00, 2.42</td><td>−5.75, 2.64</td></tr>
+      <tr><td>15</td><td>stern, under the rail</td><td>−6.92, 1.93</td><td>−6.90, 1.95</td><td>−6.74, 2.09</td><td>−6.42, 2.34</td><td>−6.07, 2.60</td><td>−5.82, 2.78</td></tr>
+    </tbody>
+  </table></div>
+  <p>Values are X, Z in metres. Draw the Y 0 slice point by point in the front view, then make each next slice with <kbd>Shift</kbd>+<kbd>D</kbd> <kbd>Y</kbd> (<span class="v">0.38</span>, then <span class="v">0.62</span>, <span class="v">0.6</span>, <span class="v">0.45</span>, <span class="v">0.25</span>) and move its 16 points to the next column. For the Y 0.38 slice the points hardly move: the keel rises a little and the flat bow face stays exactly on the Y 0 values. Name the object <code>Hull</code> and put it in <code>Ship</code>.</p>
+</div>
+<div class="grid2 wide">
+  <figure><img src="img/pr_ship_01_first_slice.jpg" width="900" height="681" alt="The first slice: 16 points at Y 0, seen from the side. The other five slices are in grey." loading="lazy"><figcaption>The first slice: 16 points at Y 0, seen from the side. The other five slices are in grey.</figcaption></figure>
+  <figure><img src="img/pr_ship_02_slices.jpg" width="900" height="681" alt="All six slices at Y 0, 0.38, 1.0, 1.6, 2.05 and 2.3." loading="lazy"><figcaption>All six slices at Y 0, 0.38, 1.0, 1.6, 2.05 and 2.3.</figcaption></figure>
+</div>
+<div class="col">
+  <aside class="file"><span class="tag">In your file</span><p>The columns come from a few simple rules in <span class="path">scripts/hull.py</span>, with <i>u</i> = Y / 2.3. The stern end of a slice is at X = −7.2 + 1.1 <i>u</i><sup>2.2</sup> and the bow end is the same curve mirrored, X = 7.4 − 1.1 ((Y − 0.38) / 1.92)<sup>2.2</sup>, held at 7.4 across the flat face (Y ≤ 0.38). The bottom is at Z = 2.1 <i>u</i><sup>2</sup> and the rail at Z = 3.0 + 0.55 (X/7.4)<sup>2</sup> + 0.08 (X/7.4), with its 8 points at 0, 0.1, 0.24, 0.41, 0.59, 0.76, 0.9 and 1 of the way from stern to bow. Both ends follow one rule below the rail: the knuckle sits 0.35 m in from the end at 45 % of the depth, the point under the rail 80 % of the way down to it, the keel stops 1.3 (1 − <i>u</i>) + 0.5 m short of the end, and the two keel points split it in thirds. On the flat face the knuckle moves forward with the face, so the short step below it is 0.07 m in every slice. Change one rule and the whole hull follows.</p></aside>
+
+  <h3 id="figurehead-s5-bridge">Step 5 · Bridge, close and mirror the hull</h3>
+  <ol class="steps">
+    <li>Bridge Y 0 to Y 0.38, Y 0.38 to Y 1.0, Y 1.0 to Y 1.6, Y 1.6 to Y 2.05 and Y 2.05 to Y 2.3 (<b>Edge › Bridge Edge Loops</b> each time): 16 quads per bridge. The first bridge makes the flat bow face.</li>
+    <li>Close the Y 2.3 loop with 7 quads: rail points <i>k</i> and <i>k</i> + 1 with points 14 − <i>k</i> and 15 − <i>k</i> below them (0, 1 with 14, 15; 1, 2 with 13, 14; … 6, 7 with 8, 9), <kbd>F</kbd> for each. That is the flat strip at the widest point of the hull side.</li>
+    <li>Select all, <kbd>Shift</kbd>+<kbd>N</kbd> (Recalculate Outside). Material slot 0: Mat_Hull_Wood; add Mat_Deck_Wood as slot 1 (Step 6 uses it).</li>
+    <li>Add the <b>Mirror</b> modifier (Y, Clipping, Merge) and <b>apply</b> it (<kbd>Ctrl</kbd>+<kbd>A</kbd> over the modifier): the deck in Step 6 runs across both halves, so the hull has to be one mesh.</li>
+  </ol>
+
+</div>
+<div class="grid2 wide">
+  <figure><img src="img/pr_ship_03_first_bridge.jpg" width="900" height="681" alt="Bridge Edge Loops joins the first two slices with 16 quads. The top of its front end is the small flat bow face." loading="lazy"><figcaption>Bridge Edge Loops joins the first two slices with 16 quads. The top of its front end is the small flat bow face.</figcaption></figure>
+  <figure><img src="img/pr_ship_04_half_hull.jpg" width="900" height="681" alt="All slices bridged and the last one closed with 7 quads: one half of the hull." loading="lazy"><figcaption>All slices bridged and the last one closed with 7 quads: one half of the hull.</figcaption></figure>
+  <figure><img src="img/pr_ship_05_mirror.jpg" width="900" height="681" alt="The Mirror modifier adds the other half (lighter); applied, it is one closed hull." loading="lazy"><figcaption>The Mirror modifier adds the other half (lighter); applied, it is one closed hull.</figcaption></figure>
+</div>
+<div class="col">
+
+  <h3 id="figurehead-s6-deck">Step 6 · Inset and extrude the deck</h3>
+  <p>The hull is a closed solid up to the rail. Its top is the band of quads between the 8 rail points of every slice: 7 rows across 10 slice gaps, 70 quads. Two Edit Mode tools turn it into a deck with a wall around it (the bulwark).</p>
+  <ol class="steps">
+    <li>Face select mode (<kbd>3</kbd>). In the top view (Numpad <kbd>7</kbd>) with X-ray off, box-select the whole top. The header should read 70 faces selected.</li>
+    <li><kbd>I</kbd> (Inset Faces), type <span class="v">0.25</span>, <kbd>Enter</kbd>. In the Adjust Last Operation panel keep <b>Boundary</b> and <b>Offset Even</b> on. A 0.25 m rim is left all round at the rail, and the inner part stays selected.</li>
+    <li>With the inner part selected, pick Mat_Deck_Wood and <b>Assign</b>. Then <kbd>E</kbd> <kbd>Z</kbd> <span class="v">−0.7</span> <kbd>Enter</kbd>: the inner part is extruded 0.7 m down. That one move makes the deck and the inside of the bulwark, and the new walls take the deck wood from the faces they grow from.</li>
+    <li>Object Mode: right-click › <b>Shade Auto Smooth</b>, angle <span class="v">30°</span>. The hull now has 242 faces, every one a quad.</li>
+  </ol>
+</div>
+<div class="grid2 wide">
+  <figure><img src="img/pr_ship_06_inset.jpg" width="900" height="681" alt="Inset on the top faces: a 0.25 m rim stays at the rail; the inner part (light) becomes the deck." loading="lazy"><figcaption>Inset on the top faces: a 0.25 m rim stays at the rail; the inner part (light) becomes the deck.</figcaption></figure>
+  <figure><img src="img/pr_ship_07_deck.jpg" width="900" height="681" alt="The inner part extruded 0.7 m down: the deck inside its bulwarks. Every face is a quad." loading="lazy"><figcaption>The inner part extruded 0.7 m down: the deck inside its bulwarks. Every face is a quad.</figcaption></figure>
+</div>
+<div class="col">
+  <aside class="why"><span class="tag">Why an inset and not a Boolean</span><p>The bulwark has to follow the hull's curve all the way round at a steady thickness, and the deck has to stay the same depth under the rail. An inset follows the hull's own top edge, so the rim is even, and an extrude straight down keeps the deck 0.7 m under the rail everywhere. Both tools only add quads. A Boolean cut would leave long thin triangles and many-sided faces along the cut, and those shade badly once the hull is smooth.</p></aside>
+
+  <h3 id="figurehead-s7-bow">Step 7 · Flat bow, flat back</h3>
+  <p>The unicorn is mounted without any extra timber. Two flat faces meet: the ship's bow face from Step 4 (X 7.4, 0.76 m wide and 1.6 m high as drawn; X 11.84, 1.22 m wide and from Z 5.81 down to Z 3.20 once the ship is scaled) and the figurehead's back, one flat polygon that Step 10 closes the neck with. Put the figurehead's back on the bow face, centred on Y 0, and it sits there like the reference trophy on its wall.</p>
+  <aside class="why"><span class="tag">Why flat faces instead of a mounting plate</span><p>A pointed stem only touches the neck along a line, so the two would need a wooden plate between them. Two flat faces touch over a whole area, nothing has to be added, and the head stays centred on the ship. The flat bow is just the same bow points in two neighbouring slices; the flat back is seven points with the same X. The face only has to be a little bigger than the figurehead's back, so below it the bow can slope back to the keel like the stern does.</p></aside>
+
+  <h3 id="figurehead-s8-blueprints">Step 8 · Set up the orthographic views</h3>
+  <p>The unicorn follows a papercraft wall trophy: a faceted head and neck, two ears, a long horn, eyes and a mane. The photo, <span class="path">figurehead-reference.jpg</span>, shows the shape; its cream and blue become black and grey here, with red eyes and a golden horn. To model it you need flat views, so <span class="path">projects/06-figurehead/assets/reference</span> also has five <b>true orthographic</b> ones: side, front, back, top and bottom. All five are at the same scale, 5.4 m across, centred on the same point, so a feature sits at exactly the same height or width in every one of them.</p>
+</div>
+<div class="grid2 wide">
+  <figure><img src="img/ref_photo.jpg" width="570" height="455" alt="Photo of a cream low-poly papercraft unicorn head with a blue mane mounted on a dark wall" loading="lazy"><figcaption>figurehead-reference.jpg: the photo, for the shape.</figcaption></figure>
+  <figure><img src="img/ref_side.jpg" width="900" height="672" alt="Orthographic side view of the unicorn facing right, its flat back a vertical line at the left" loading="lazy"><figcaption>Side: the view to draw over.</figcaption></figure>
+  <figure><img src="img/ref_front.jpg" width="900" height="672" alt="Orthographic front view of the unicorn: narrow muzzle, ears and the grey mane behind the golden horn" loading="lazy"><figcaption>Front: how far each point is from the middle (Y).</figcaption></figure>
+  <figure><img src="img/ref_back.jpg" width="900" height="672" alt="Orthographic back view: one flat black polygon with the end of the grey mane above it" loading="lazy"><figcaption>Back: the flat polygon that touches the ship.</figcaption></figure>
+  <figure><img src="img/ref_top.jpg" width="900" height="672" alt="Orthographic top view: the grey mane along the middle and the golden horn pointing right" loading="lazy"><figcaption>Top: Y again, along the length.</figcaption></figure>
+  <figure><img src="img/ref_bottom.jpg" width="900" height="672" alt="Orthographic bottom view: the throat, the chin and the jaw" loading="lazy"><figcaption>Bottom: the throat and the jaw.</figcaption></figure>
+</div>
+<div class="col">
+  <ol class="steps">
+    <li><b>File › New › General</b>, delete everything, set Metric units, and save as <span class="path">projects/06-figurehead/unicorn.blend</span>. In this file the unicorn looks toward <b>−X</b>, as in the side picture, and the middle of the head is on Y 0.</li>
+    <li><b>Add › Image › Reference</b> for each picture. In Object Data set <b>Size</b> <span class="v">5.4</span> and <b>Offset</b> X and Y <span class="v">−0.5</span>; then give each its place from the table. Put all five in a <code>References</code> collection with its camera icon off.</li>
+    <li>On every picture except the side one set <b>Side</b> to <b>Front</b>: it is then only visible from its own view and never in the way of another.</li>
+  </ol>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Picture</th><th>Object</th><th>Rotation</th><th>Location</th><th>Look at it from</th></tr></thead>
+    <tbody>
+      <tr><td>_side</td><td><code>Empty</code></td><td class="n">(90°, 0, 180°)</td><td class="n">(0, 0, 0)</td><td>+Y (<kbd>Ctrl</kbd>+Numpad <kbd>1</kbd>)</td></tr>
+      <tr><td>_front</td><td><code>Ref_Front</code></td><td class="n">(90°, 0, −90°)</td><td class="n">(2.4, 0, 0)</td><td>−X (<kbd>Ctrl</kbd>+Numpad <kbd>3</kbd>)</td></tr>
+      <tr><td>_back</td><td><code>Ref_Back</code></td><td class="n">(90°, 0, 90°)</td><td class="n">(−2.6, 0, 0)</td><td>+X (Numpad <kbd>3</kbd>)</td></tr>
+      <tr><td>_top</td><td><code>Ref_Top</code></td><td class="n">(0, 0, 180°)</td><td class="n">(0, 0, −2.4)</td><td>+Z (Numpad <kbd>7</kbd>)</td></tr>
+      <tr><td>_bottom</td><td><code>Ref_Bottom</code></td><td class="n">(180°, 0, 90°)</td><td class="n">(0, 0, 2.4)</td><td>−Z (<kbd>Ctrl</kbd>+Numpad <kbd>7</kbd>)</td></tr>
+    </tbody>
+  </table></div>
+  <aside class="why"><span class="tag">Why true orthographic views</span><p>A photo has perspective: near parts look bigger, so a width measured in it is not a real width. In an orthographic picture every millimetre has the same size wherever it is, so a point read in the side view (X, Z) and in the front view (Y, Z) must agree on Z. The same five views in the first colours, cream and blue, are in <span class="path">v2_cream_unicorn/</span>.</p></aside>
+  <p>Three drafting sheets of the finished figurehead at its mounted size, on a 25 cm grid, are next to the pictures: use them to check the size on the ship.</p>
+</div>
+<figure class="wide"><img src="img/bp_side.jpg" width="960" height="640" alt="Line drawing of the unicorn's left side on a 2.5 by 3 metre grid: straight flat back, mane, ear, long horn and eye, with every paper fold as a thin line" loading="lazy"><figcaption><span class="path">blueprint_figurehead_side.jpg</span>: the left elevation, with every fold. Earlier sheets are kept in <span class="path">v1_lofted_unicorn/</span> and <span class="path">v2_cream_unicorn/</span>.</figcaption></figure>
+<div class="grid2 wide">
+  <figure><img src="img/bp_front.jpg" width="960" height="640" alt="Line drawing of the unicorn from the front" loading="lazy"><figcaption><span class="path">blueprint_figurehead_front.jpg</span></figcaption></figure>
+  <figure><img src="img/bp_top.jpg" width="960" height="640" alt="Line drawing of the unicorn from above" loading="lazy"><figcaption><span class="path">blueprint_figurehead_top.jpg</span></figcaption></figure>
+</div>
+<div class="col">
+  <h3 id="figurehead-s9-slices">Step 9 · Draw one half, point by point</h3>
+  <p>The head has 75 points on its +Y half. Draw them over the side view first, flat; then pull each one out to its own Y.</p>
+  <ol class="steps">
+    <li>Add a Plane, <kbd>Tab</kbd>, select all, <kbd>M</kbd> › <b>At Center</b>: one vertex is left. The object is called <code>Vert</code> in your file.</li>
+    <li>Add a <b>Mirror</b> modifier: Axis <b>Y</b> only, <b>Clipping</b> and <b>Merge</b> on (<span class="v">0.001</span>), Edit Mode and On Cage display on. From now on you see the whole head while you edit half of it.</li>
+    <li>In the side view (<kbd>Ctrl</kbd>+Numpad <kbd>1</kbd>), move the vertex onto a corner of a facet and press <kbd>E</kbd> to extrude along the facet's edge to the next corner. Follow the outline first, then the folds inside it. To close a loop, select two vertices and press <kbd>F</kbd>.</li>
+    <li>The points on the <b>middle line</b> (yellow in the figure: the crest, the poll, the horn, the forehead, the nose, the chin and the throat) stay at Y <span class="v">0</span>; Clipping keeps them there.</li>
+    <li>For every other point, read its Y in the front view or the top view and move it with <kbd>G</kbd> <kbd>Y</kbd>. The exact values are in the table (<kbd>N</kbd> › Item › Vertex).</li>
+    <li>The seven points of the flat back (47, 48, 49, 50, 52, 58, 59) all share X <span class="v">1.1167</span>: select them and <kbd>S</kbd> <kbd>X</kbd> <span class="v">0</span> makes them exactly flat.</li>
+  </ol>
+</div>
+<figure class="wide"><img src="img/fh_points.jpg" width="1200" height="1253" alt="Side view of the unicorn with every vertex of the half mesh numbered from 0 to 74 and every edge drawn in orange" loading="lazy"><figcaption>All 75 points of the half and the edges between them, over the side view. Yellow points are on the middle line (Y 0).</figcaption></figure>
+<figure class="wide" style="max-width:520px"><img src="img/fh_points_head.jpg" width="900" height="2331" alt="The same numbered points, zoomed in on the ear, the eye and the muzzle" loading="lazy"><figcaption>The ear, the eye and the muzzle, larger.</figcaption></figure>
+<div class="col">
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>X, Y, Z</th><th>#</th><th>X, Y, Z</th><th>#</th><th>X, Y, Z</th></tr></thead>
+    <tbody class="n">
+      <tr><td>0</td><td>0.096, 0.462, 0.310</td><td>25</td><td>−0.841, 0.247, −0.400</td><td>50</td><td>1.117, 0.417, 0.068</td></tr>
+      <tr><td>1</td><td>−0.357, 0.456, 0.302</td><td>26</td><td>−0.600, 0.215, −0.425</td><td>51</td><td>0.692, 0.320, 0.738</td></tr>
+      <tr><td>2</td><td>−0.031, 0.343, 0.814</td><td>27</td><td>−0.893, 0.169, −0.280</td><td>52</td><td>1.117, 0.198, 0.769</td></tr>
+      <tr><td>3</td><td>−0.569, 0.383, 0.619</td><td>28</td><td>−0.994, 0.128, −0.267</td><td>53</td><td>0.414, 0.224, 1.175</td></tr>
+      <tr><td>4</td><td>−0.424, 0.282, 1.093</td><td>29</td><td>−1.064, 0, −0.276</td><td>54</td><td>−0.019, 0.197, 1.286</td></tr>
+      <tr><td>5</td><td>0.182, 0.244, 0.900</td><td>30</td><td>−0.955, 0, −0.066</td><td>55</td><td>0.082, 0, 0.062</td></tr>
+      <tr><td>6</td><td>−0.381, 0.190, 1.236</td><td>31</td><td>−0.918, 0.085, −0.364</td><td>56</td><td>0.447, 0.151, 1.317</td></tr>
+      <tr><td>7</td><td>0.375, 0.330, 0.460</td><td>32</td><td>−0.951, 0, −0.383</td><td>57</td><td>0.448, 0, 1.343</td></tr>
+      <tr><td>8</td><td>0.198, 0.136, 0.190</td><td>33</td><td>−0.917, 0, −0.523</td><td>58</td><td>1.117, 0.144, 0.884</td></tr>
+      <tr><td>9</td><td>−0.356, 0.265, 0.023</td><td>34</td><td>−0.783, 0, −0.596</td><td>59</td><td>1.117, 0, 0.911</td></tr>
+      <tr><td>10</td><td>−0.529, 0.344, 0.139</td><td>35</td><td>−0.881, 0.108, −0.486</td><td>60</td><td>−0.023, 0.143, 1.395</td></tr>
+      <tr><td>11</td><td>−0.637, 0.321, 0.450</td><td>36</td><td>−0.669, 0, −0.551</td><td>61</td><td>0.011, 0, 1.415</td></tr>
+      <tr><td>12</td><td>0.049, 0.260, 0.151</td><td>37</td><td>−0.482, 0.218, −0.172</td><td>62</td><td>−0.751, 0, 1.067</td></tr>
+      <tr><td>13</td><td>−0.746, 0.277, 0.386</td><td>38</td><td>−0.502, 0.200, −0.451</td><td>63</td><td>−0.678, 0.169, 1.104</td></tr>
+      <tr><td>14</td><td>−0.833, 0.232, −0.095</td><td>39</td><td>−0.574, 0, −0.567</td><td>64</td><td>−0.577, 0.152, 1.257</td></tr>
+      <tr><td>15</td><td>−0.724, 0.323, 0.563</td><td>40</td><td>−0.436, 0, −0.451</td><td>65</td><td>−0.616, 0, 1.260</td></tr>
+      <tr><td>16</td><td>−0.786, 0.192, 0.480</td><td>41</td><td>−0.416, 0, −0.258</td><td>66</td><td>−0.822, 0, 0.801</td></tr>
+      <tr><td>17</td><td>−0.876, 0, 0.457</td><td>42</td><td>−0.241, 0, −0.044</td><td>67</td><td>−0.648, 0.188, 1.005</td></tr>
+      <tr><td>18</td><td>−0.754, 0.256, 0.686</td><td>43</td><td>0.602, 0.228, −0.519</td><td>68</td><td>−0.738, 0, 0.978</td></tr>
+      <tr><td>19</td><td>−0.884, 0, 0.649</td><td>44</td><td>0.577, 0, −0.600</td><td>69</td><td>−0.522, 0.183, 1.198</td></tr>
+      <tr><td>20</td><td>−0.518, 0.222, −0.191</td><td>45</td><td>0.205, 0, 0.098</td><td>70</td><td>−0.601, 0.371, 1.200</td></tr>
+      <tr><td>21</td><td>−0.893, 0.139, −0.075</td><td>46</td><td>0.831, 0.440, −0.304</td><td>71</td><td>−0.484, 0.232, 1.310</td></tr>
+      <tr><td>22</td><td>−0.703, 0.241, −0.454</td><td>47</td><td>1.117, 0.316, −1.626</td><td>72</td><td>−0.844, 0.289, 1.367</td></tr>
+      <tr><td>23</td><td>−0.813, 0.265, −0.244</td><td>48</td><td>1.117, 0, −1.829</td><td>73</td><td>−0.744, 0.091, 0.874</td></tr>
+      <tr><td>24</td><td>−0.682, 0.260, −0.296</td><td>49</td><td>1.117, 0.485, −0.932</td><td>74</td><td>−1.801, 0, 1.454</td></tr>
+    </tbody>
+  </table></div>
+  <aside class="why"><span class="tag">Why only half</span><p>The unicorn is symmetric, so every point off the middle line has a twin at −Y. Drawing half means half the work, and the two sides can never drift apart. Keep the half clean: middle points exactly on Y 0, nothing crossing it, and no faces lying in the Y 0 plane (they would end up inside the head).</p></aside>
+
+  <h3 id="figurehead-s10-loft">Step 10 · Spread the surface, close the back</h3>
+  <ol class="steps">
+    <li>In Edit Mode, select the points of one facet in order and press <kbd>F</kbd>. The 65 facets of the half are listed below by their point numbers; most have 3 or 4 points, and a few flat ones have 5 to 7.</li>
+    <li><b>Flat back</b>: look from behind (Numpad <kbd>3</kbd>), select 59, 58, 52, 50, 49, 47, 48 in that order and press <kbd>F</kbd>. With its mirror twin this is one flat polygon across the whole neck. Without it you look straight into the hollow head.</li>
+    <li>Select all and <kbd>Shift</kbd>+<kbd>N</kbd> (Recalculate Outside). Object Mode: <b>Shade Flat</b>.</li>
+  </ol>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Part</th><th>Facets</th><th>Points of each facet</th></tr></thead>
+    <tbody>
+      <tr><td>Head, neck, ears (black)</td><td class="n">53</td><td>10-14-20 · 20-14-23-24 · 20-24-22-26 · 22-24-23-25 · 10-9-37-20 · 20-37-38-26 · 37-41-40-38 · 9-42-41-37 · 9-12-42 · 12-42-55 · 0-12-9 · 0-1-10-9 · 0-7-8-12 · 8-12-55 · 8-45-55 · 8-45-44-43 · 7-8-43-46 · 43-44-48-47 · 43-47-49-46 · 46-49-50 · 46-50-51-7 · 50-51-52 · 51-52-53 · 51-53-5-7 · 5-53-54-6 · 5-2-0-7 · 0-1-2 · 1-2-4-3 · 2-5-6-4 · 1-3-11-10 · 11-13-14-10 · 4-69-67-18-15-3 · 67-68-73-18 · 73-66-19-18 · 18-19-17-16 · 18-16-13-15 · 16-17-30-21 · 13-16-21-14 · 21-30-29-28 · 21-28-27 · 14-21-27-25-23 · 27-28-31 · 28-29-32-31 · 27-31-32-33-35-25 · 25-35-34-22 · 33-34-35 · 22-34-36-26 · 26-36-39-38 · 38-39-40 · 4-6-71-70 · 70-71-72 · 4-69-72-70 · 6-69-72-71</td></tr>
+      <tr><td>Horn (gold)</td><td class="n">2</td><td>68-73-74 · 73-66-74</td></tr>
+      <tr><td>Flat back (black)</td><td class="n">1</td><td>59-58-52-50-49-47-48</td></tr>
+      <tr><td>Mane (grey)</td><td class="n">9</td><td>52-53-56-58 · 56-58-59-57 · 53-54-60-56 · 56-57-61-60 · 60-61-65-64 · 64-65-62-63 · 62-63-67-68 · 54-60-64-69-6 · 64-63-67-69</td></tr>
+      <tr><td>Eye (red)</td><td class="n">1</td><td>3-11-13-15</td></tr>
+    </tbody>
+  </table></div>
+  <aside class="file"><span class="tag">In your file</span><p>The half is 75 points and 66 facets. With the Mirror it is 126 points and 132 faces, one closed solid: Select Non Manifold finds nothing. The points and facets are in <span class="path">scripts/unicorn_mesh.py</span>, which both <span class="path">build_unicorn.py</span> (<span class="path">unicorn.blend</span>) and <span class="path">build_figurehead.py</span> (the ship) read.</p></aside>
+
+  <h3 id="figurehead-s11-horn">Step 11 · Colour it</h3>
+  <ol class="steps">
+    <li><b>Colours</b>: four material slots, Mat_Unicorn_Black, Mat_Unicorn_Mane_Grey, Mat_Unicorn_Eye_Red and Mat_Unicorn_Horn_Gold (Step 2). Everything is black; in face select (<kbd>3</kbd>) select the mane facets and <b>Assign</b> the grey, then the eye facet the red and the two horn facets the gold.</li>
+    <li><b>Check it against the photo</b>: in <span class="path">unicorn.blend</span> the camera <code>Cam_01_Reference_Match</code> stands where the photographer stood, with the photo as its background image (Opacity 0.5). Press Numpad <kbd>0</kbd>: the facets should lie on the photo's.</li>
+  </ol>
+</div>
+<div class="grid2 wide">
+  <figure><img src="img/un_cam01.jpg" width="900" height="506" alt="Render of the black unicorn on a grey wall from the same angle as the reference photo" loading="lazy"><figcaption><span class="path">renders/unicorn/Cam_01_Reference_Match.png</span>: the model from the photo's viewpoint.</figcaption></figure>
+  <figure><img src="img/un_cam05.jpg" width="900" height="506" alt="Render of the unicorn from above on the other side, with the grey mane along its crest" loading="lazy"><figcaption><span class="path">renders/unicorn/Cam_05_Studio_High_34.png</span>: the mane and the other side.</figcaption></figure>
+</div>
+<div class="col">
+
+  <h3 id="figurehead-s12-rig">Step 12 · Mast, two yards, cloth sail</h3>
+  <ol class="steps">
+    <li><b>Mast</b>, a lathe: profile <span class="v">(0, 0)</span>, <span class="v">(0.24, 0)</span>, <span class="v">(0.22, 2.6)</span>, <span class="v">(0.18, 5.3)</span>, <span class="v">(0.13, 7.5)</span>, <span class="v">(0.09, 8.3)</span>, <span class="v">(0, 8.3)</span>, Screw around Z with <span class="v">8</span> steps. Location <span class="v">(0.6, 0, 2.01)</span>: its foot is 0.3 m inside the deck. At 8.3 m it is a little more than half the hull's length, which suits the ship.</li>
+    <li><b>Yard</b> (top): the same kind of lathe, profile <span class="v">(0, −3.2)</span>, <span class="v">(0.06, −3.2)</span>, <span class="v">(0.10, −1.28)</span>, <span class="v">(0.11, 0)</span>, <span class="v">(0.10, 1.28)</span>, <span class="v">(0.06, 3.2)</span>, <span class="v">(0, 3.2)</span>, 8 steps, then Rotation X <span class="v">90°</span> so it crosses the ship, Location <span class="v">(0.88, 0, 9.6)</span>.</li>
+    <li><b>Yard_Lower</b>: a second, slightly longer and thinner yard for the foot of the sail. Same profile shape with half-length <span class="v">3.35</span> and middle radius <span class="v">0.10</span>, Rotation X 90°, Location <span class="v">(0.88, 0, 4.4)</span>.</li>
+    <li><b>Sail grid</b>: a Plane standing across the ship (Rotation Y 90°), 5.8 m wide, from Z <span class="v">9.6</span> down to <span class="v">4.4</span>, just touching the front of the yards (X about <span class="v">1.0</span>). Subdivide it into <span class="v">42 × 36</span> quads: many small quads let the cloth fold softly. 42 is 7 × 6, so seven equal gaps of six quads fit between eight points on each hem.</li>
+    <li><b>Ties</b>: in Object Data › Vertex Groups make a group <code>Ties</code> with only <b>8 vertices of the top row and 8 of the bottom row</b>: the two corners and every sixth vertex between them, so the spaces between them are all the same. Only these points will stay on the yards.</li>
+    <li><b>Collision</b>: on <code>Yard</code>, <code>Yard_Lower</code> and <code>Mast</code>, Physics tab › <b>Collision</b>, Thickness Outer <span class="v">0.005</span>. Now the cloth rests against the spars instead of passing through them.</li>
+    <li><b>Wind</b>: <b>Add › Force Field › Wind</b> at <span class="v">(−4, 0, 7)</span>, Rotation Y <span class="v">90°</span> (its arrow points to the bow), Strength <span class="v">260</span>, Flow 0.</li>
+    <li><b>Cloth</b>: on the sail, Physics tab › <b>Cloth</b>: Quality Steps <span class="v">10</span>, Vertex Mass <span class="v">0.25</span>, Air Viscosity <span class="v">1</span>, Tension and Compression <span class="v">25</span>, Shear <span class="v">8</span>, Bending <span class="v">0.3</span>; Shape › Pin Group <code>Ties</code> and Shrinking Min <span class="v">−0.02</span> (a little slack, so the cloth can lift off the yards between the ties); Collisions › Object Collisions on, Distance <span class="v">0.01</span>; Cache End <span class="v">90</span>. Press Play: the wind fills the sail and the hems curve away from the yards between the ties.</li>
+    <li><b>Freeze it</b> at frame 90: right-click the Cloth modifier › <b>Apply</b>. Then remove the three Collision modifiers and delete the wind; they were only needed during the simulation. Add <b>Solidify</b> <span class="v">0.03</span> (Offset 0) and <b>Triangulate</b>, Shade Flat. Material Sail Canvas.</li>
+  </ol>
+</div>
+<div class="grid2 wide">
+  <figure><img src="img/pr_ship_08_lathe.jpg" width="900" height="681" alt="A lathe, here a yard (8 times too thick, so it can be seen): profile, spun part of the way, spun 360 degrees in 8 steps." loading="lazy"><figcaption>A lathe, here a yard (8 times too thick, so it can be seen): profile, spun part of the way, spun 360 degrees in 8 steps.</figcaption></figure>
+  <figure><img src="img/pr_ship_09_sail_grid.jpg" width="900" height="681" alt="The sail before the simulation: a flat 42 x 36 grid. Only the 16 red points, 8 evenly spaced on each yard, are held." loading="lazy"><figcaption>The sail before the simulation: a flat 42 x 36 grid. Only the 16 red points, 8 evenly spaced on each yard, are held.</figcaption></figure>
+  <figure><img src="img/pr_ship_10_sail_filled.jpg" width="900" height="681" alt="After 90 frames of wind: the cloth fills forward and touches the yards only at the 16 red points." loading="lazy"><figcaption>After 90 frames of wind: the cloth fills forward and touches the yards only at the 16 red points.</figcaption></figure>
+</div>
+<div class="col">
+  <aside class="why"><span class="tag">Why a cloth simulation for a low-poly sail</span><p>A sail tied between two spars has a very particular shape: tight and straight along the yards, fullest low in the middle. Tying the two hems and letting wind push the cloth while it collides with the spars gives that shape by itself, the same way the towels in Part 3 were draped over the benches. Holding each hem at only eight points, like the ties of a real sail, lets the cloth sag and fold between them; a fine 42 × 36 grid gives it room to do that, and Triangulate keeps every facet flat.</p></aside>
+  <aside class="file"><span class="tag">In your file</span><p>The frozen sail bellies 0.69 m forward of the yards, 1596 points (3182 with its thickness). It touches the yards only at the 16 ties; every other hem point stays at least 5 cm away. The simulation is run frame by frame in <span class="path">scripts/build_ship.py</span> and then applied, so the file holds only the result.</p></aside>
+
+  <h3 id="figurehead-s13-wheel">Step 13 · The steering wheel</h3>
+  <ol class="steps">
+    <li><b>Rim</b>: a small square profile around X, <span class="v">(0.52, −0.035)</span>, <span class="v">(0.58, −0.035)</span>, <span class="v">(0.58, 0.035)</span>, <span class="v">(0.52, 0.035)</span>, closed into a loop (<kbd>F</kbd> on its edge ends), with a Screw modifier on Axis <b>X</b>, <span class="v">16</span> steps. Location <span class="v">(−5.0, 0, 3.6)</span>.</li>
+    <li><b>Hub</b>: a lathe of <span class="v">(0, −0.09)</span>, <span class="v">(0.10, −0.09)</span>, <span class="v">(0.10, 0.09)</span>, <span class="v">(0, 0.09)</span> around X, 8 steps, at the same place.</li>
+    <li><b>Spokes</b>: 4 cylinders, 6 sides, radius <span class="v">0.025</span>, depth <span class="v">1.36</span>, all centred on the hub and rotated 0°, 45°, 90° and 135° around X. Each crosses the hub, so they make 8 spokes, and their ends sticking out past the rim are the handles.</li>
+    <li><b>Axle</b> (cylinder r 0.04, depth 0.3, rotated 90° on Y, at (−4.9, 0, 3.6)) and <b>Pedestal</b> (a box 0.26 × 0.34 × 1.2 m centred at (−4.8, 0, 3.05)), on the <b>bow side</b> of the wheel. The wheel's back faces the figurehead and its front faces the stern, where the helmsman stands. All in Spar Wood, Shade Flat.</li>
+  </ol>
+
+</div>
+<div class="grid2 wide">
+  <figure><img src="img/pr_ship_11_wheel.jpg" width="900" height="681" alt="The steering wheel taken apart, and assembled on the right." loading="lazy"><figcaption>The steering wheel taken apart, and assembled on the right.</figcaption></figure>
+</div>
+<div class="col">
+
+  <h3 id="figurehead-s14-scale">Step 14 · Scale the ship, mount the unicorn</h3>
+  <p>The ship was drawn 14.6 m long, and next to a 2.6 m unicorn that looks like a rowing boat. Scale every ship part up together and leave the unicorn as it is.</p>
+  <ol class="steps">
+    <li>Put the 3D cursor on the world origin (<kbd>Shift</kbd>+<kbd>C</kbd>) and set the Pivot Point to <b>3D Cursor</b>. Select everything in <code>Ship</code> and press <kbd>S</kbd> <span class="v">1.6</span>. The keel stays on Z 0 because the origin is on it.</li>
+    <li><kbd>Ctrl</kbd>+<kbd>A</kbd> › <b>Scale</b>. Change the sail's Solidify Thickness to <span class="v">0.048</span> (0.03 × 1.6). The ship is now 23.4 m long and 7.4 m wide, its mast top is at Z 16.5, and the flat bow is at X <span class="v">11.84</span>.</li>
+    <li><b>File › Append</b>, <span class="path">unicorn.blend</span> › Object › <code>Vert</code>. Move it to the <code>Figurehead</code> collection and rename it <code>Figurehead_Unicorn</code>.</li>
+    <li>Rotation Z <span class="v">180°</span> (so it faces the bow, +X), Scale <span class="v">0.8</span>, Location <span class="v">(12.723, 0, 4.813)</span>. Its back is 1 cm inside the bow face, its neck tip at Z 3.35, its crest just above the rail and its horn tip at X 14.16.</li>
+  </ol>
+</div>
+<div class="grid2 wide">
+  <figure><img src="img/pr_ship_12_scale.jpg" width="900" height="681" alt="The drawn 14.6 m ship, and the finished one scaled by 1.6 to 23.4 m. The figurehead is the same size on both." loading="lazy"><figcaption>The drawn 14.6 m ship, and the finished one scaled by 1.6 to 23.4 m. The figurehead is the same size on both.</figcaption></figure>
+  <figure><img src="img/pr_ship_13_all_edges.jpg" width="900" height="681" alt="The whole ship with every edge, the figurehead on its flat bow." loading="lazy"><figcaption>The whole ship with every edge, the figurehead on its flat bow.</figcaption></figure>
+</div>
+<div class="col">
+  <aside class="why"><span class="tag">Why scale at the end</span><p>You could redraw every slice 1.6 times larger, but one scale around the origin does the same to every point at once, and the round numbers you drew with stay readable. Apply the scale afterwards: with a leftover Scale of 1.6 on the objects, modifiers measured in metres (Merge distance, Solidify) would act 1.6 times stronger than they say.</p></aside>
+  <aside class="why"><span class="tag">Why 0.8 and 1 cm</span><p>At 0.8 the flat back is 0.78 m wide and 2.19 m high, inside the 1.22 × 2.61 m bow face. The 1 cm overlap hides the joint: two faces at exactly the same place would flicker in the render.</p></aside>
+
+  <h3 id="figurehead-s15-bottle">Step 15 · The bottle: half a profile, spun</h3>
+  <p>A bottle is round, so you only need <b>half of its section</b>: one open line from the axis at the base, along the outside to the lip, and back along the inside to the axis. The bottle lies on its side, so its axis is the X direction. It is drawn on the sheets and views below, like the figurehead and the ship.</p>
+</div>
+<figure class="wide"><img src="img/bp_bottle_profile.jpg" width="960" height="640" alt="Drafting sheet of the bottle's half profile above its axis on a 1 metre grid, with its 24 points numbered" loading="lazy"><figcaption><span class="path">blueprint_bottle_profile.jpg</span>: the half profile with its 24 points. The red line is the axis.</figcaption></figure>
+<div class="grid2 wide">
+  <figure><img src="img/bref_side.jpg" width="900" height="672" alt="Orthographic side view of the glass bottle" loading="lazy"><figcaption>bottle-reference_side.jpg</figcaption></figure>
+  <figure><img src="img/bref_front.jpg" width="900" height="672" alt="Orthographic view of the bottle from the mouth" loading="lazy"><figcaption>bottle-reference_front.jpg</figcaption></figure>
+  <figure><img src="img/bref_top.jpg" width="900" height="672" alt="Orthographic top view of the glass bottle" loading="lazy"><figcaption>bottle-reference_top.jpg</figcaption></figure>
+  <figure><img src="img/bp_bottle_side.jpg" width="960" height="640" alt="Line drawing of the bottle's side on a 2 metre grid" loading="lazy"><figcaption>blueprint_bottle_side.jpg</figcaption></figure>
+  <figure><img src="img/bp_bottle_front.jpg" width="960" height="640" alt="Line drawing of the bottle from the mouth on a 2 metre grid" loading="lazy"><figcaption>blueprint_bottle_front.jpg: 16 sides, one flat facet at the bottom.</figcaption></figure>
+</div>
+<div class="col">
+  <ol class="steps">
+    <li>Add a Plane, <kbd>Tab</kbd>, <kbd>M</kbd> › <b>At Center</b>: one vertex. Front view (Numpad <kbd>1</kbd>). Set its position to point 0 of the table, then <kbd>E</kbd> for each next point, typing X and Z in the Sidebar (Y stays 0). Don't close the line: its two ends lie on the axis.</li>
+    <li>Name the object <code>Bottle</code>, put it in the <code>Bottle</code> collection. Its origin must be on the axis: in the table Z is the distance from the axis, so the origin is simply Z 0 of the drawing.</li>
+    <li>Add a <b>Screw</b> modifier: Axis <b>X</b>, Angle <span class="v">360°</span>, Screw 0, Steps Viewport and Render <span class="v">16</span>, Merge on, Smooth Shading off, Calculate Order on. (Edit Mode › <b>Spin</b> with 16 steps and 360° around the X axis gives the same mesh; the modifier keeps the line editable.)</li>
+    <li>Rotation X <span class="v">11.25°</span>, half of one step: now a flat facet, not an edge, is at the bottom. Location <span class="v">(0, 0, 9.1)</span>. The inside of that facet is exactly at Z 0, so the keel rests on it; the outside is at Z −0.196, and the studio floor goes there.</li>
+  </ol>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Outer wall</th><th>X, Z</th><th>#</th><th>To the mouth and back inside</th><th>X, Z</th></tr></thead>
+    <tbody class="n">
+      <tr><td>0</td><td style="font-family:inherit">base, on the axis</td><td>−13.1, 0</td><td>12</td><td style="font-family:inherit">mouth, outside</td><td>30.8, 2.55</td></tr>
+      <tr><td>1</td><td style="font-family:inherit">base</td><td>−13.65, 6.6</td><td>13</td><td style="font-family:inherit">mouth, inside</td><td>30.8, 2.2</td></tr>
+      <tr><td>2</td><td style="font-family:inherit">base edge</td><td>−13.65, 8.75</td><td>14</td><td style="font-family:inherit">neck, end</td><td>29.2, 2.05</td></tr>
+      <tr><td>3</td><td style="font-family:inherit">body, back</td><td>−12.95, 9.478</td><td>15</td><td style="font-family:inherit">neck, start</td><td>24.65, 2.2</td></tr>
+      <tr><td>4</td><td style="font-family:inherit">body, front</td><td>15.4, 9.478</td><td>16</td><td style="font-family:inherit">shoulder, end</td><td>22.65, 2.75</td></tr>
+      <tr><td>5</td><td style="font-family:inherit">shoulder</td><td>18.25, 8.35</td><td>17</td><td style="font-family:inherit">shoulder</td><td>20.65, 5.25</td></tr>
+      <tr><td>6</td><td style="font-family:inherit">shoulder</td><td>20.85, 5.45</td><td>18</td><td style="font-family:inherit">shoulder</td><td>18.1, 8.15</td></tr>
+      <tr><td>7</td><td style="font-family:inherit">shoulder, end</td><td>22.8, 3</td><td>19</td><td style="font-family:inherit">body, front</td><td>15.35, 9.278</td></tr>
+      <tr><td>8</td><td style="font-family:inherit">neck, start</td><td>24.7, 2.45</td><td>20</td><td style="font-family:inherit">body, back</td><td>−12.85, 9.278</td></tr>
+      <tr><td>9</td><td style="font-family:inherit">neck, end</td><td>29.2, 2.3</td><td>21</td><td style="font-family:inherit">base edge</td><td>−13.4, 8.65</td></tr>
+      <tr><td>10</td><td style="font-family:inherit">lip</td><td>29.35, 2.85</td><td>22</td><td style="font-family:inherit">base</td><td>−13.4, 6.6</td></tr>
+      <tr><td>11</td><td style="font-family:inherit">lip</td><td>30.55, 2.85</td><td>23</td><td style="font-family:inherit">base, on the axis</td><td>−12.85, 0</td></tr>
+    </tbody>
+  </table></div>
+</div>
+<div class="grid2 wide">
+  <figure><img src="img/pr_bottle_01_profile.jpg" width="900" height="681" alt="Half of the bottle in section: 24 points from the axis along the outer wall to the lip and back along the inner wall." loading="lazy"><figcaption>Half of the bottle in section: 24 points from the axis along the outer wall to the lip and back along the inner wall.</figcaption></figure>
+  <figure><img src="img/pr_bottle_02_spin_start.jpg" width="900" height="681" alt="Spinning the profile around the axis: 3 of 16 steps." loading="lazy"><figcaption>Spinning the profile around the axis: 3 of 16 steps.</figcaption></figure>
+  <figure><img src="img/pr_bottle_03_spin_half.jpg" width="900" height="681" alt="Half way: 8 steps. The cut shows the two walls and the thickness of the glass." loading="lazy"><figcaption>Half way: 8 steps. The cut shows the two walls and the thickness of the glass.</figcaption></figure>
+  <figure><img src="img/pr_bottle_04_spin_full.jpg" width="900" height="681" alt="All 16 steps: a closed low-poly bottle." loading="lazy"><figcaption>All 16 steps: a closed low-poly bottle.</figcaption></figure>
+  <figure><img src="img/pr_bottle_05_ship_inside.jpg" width="900" height="681" alt="The bottle cut open: the keel rests on the inner facet at the bottom, the mast clears the top by 1.7 m." loading="lazy"><figcaption>The bottle cut open: the keel rests on the inner facet at the bottom, the mast clears the top by 1.7 m.</figcaption></figure>
+  <figure><img src="img/pr_bottle_06_cork.jpg" width="900" height="681" alt="The neck of the bottle cut open with a faceted cork inside it, wider where it sticks out of the mouth" loading="lazy"><figcaption>The cork: an 8-point profile spun in the same 16 steps, 2 cm inside the glass of the neck, wider where it sticks out.</figcaption></figure>
+</div>
+<div class="col">
+  <h4>The cork</h4>
+  <ol class="steps">
+    <li>One more open line in the front view, like the bottle's, for half of the cork: <span class="v">(27.8, 0)</span>, <span class="v">(27.8, 1.9)</span>, <span class="v">(28.2, 2.0)</span>, <span class="v">(29.2, 2.03)</span>, <span class="v">(30.8, 2.18)</span>, <span class="v">(31.75, 2.3)</span>, <span class="v">(31.95, 2.18)</span>, <span class="v">(31.95, 0)</span> (X, distance from the axis). Both ends lie on the axis, so the spin gives a closed solid.</li>
+    <li>Name it <code>Bottle_Cork</code>, in the <code>Bottle</code> collection, with the same <b>Screw</b> modifier (Axis X, 16 steps) and the same Location <span class="v">(0, 0, 9.1)</span> and Rotation X <span class="v">11.25°</span> as the bottle, so its facets line up with the neck's.</li>
+    <li>Inside the neck the cork stays 2 cm away from the glass all the way down: if two surfaces touch, the render can't tell which one is in front. Outside the mouth it widens over the lip, like a real cork. Material <code>Mat_Cork</code>.</li>
+  </ol>
+  <aside class="why"><span class="tag">Why draw both walls</span><p>Glass bends light where it enters and again where it leaves. A bottle with a single surface would act like a solid block of glass and turn everything inside it upside down. With an outer and an inner wall 0.2 m apart the light is bent back straight away, so the ship looks right, and the edges of the facets show up as the fine bright and dark lines that say "glass".</p></aside>
+  <aside class="file"><span class="tag">In your file</span><p>24 points become 354 vertices and 368 faces, one closed solid. The bottle is just big enough: the yard tips stay 1.0 m inside the glass, the mast top (Z 16.5) 1.7 m below the inside of the top facet, and the horn tip (X 14.2) ends 1.2 m before the shoulder starts.</p></aside>
+
+  <h3 id="figurehead-s16-glass">Step 16 · Simple glass</h3>
+  <p>Material <code>Mat_Bottle_Glass</code>, four nodes besides the output:</p>
+  <ol class="steps">
+    <li><b>Glass BSDF</b>: Color <span class="v">(0.955, 0.99, 0.97)</span>, a faint green; Roughness <span class="v">0</span>; IOR <span class="v">1.22</span>. Real glass is 1.45, but the lower value reflects less, so a black ship stays black behind it.</li>
+    <li><b>Transparent BSDF</b>: Color <span class="v">(0.95, 0.985, 0.965)</span>.</li>
+    <li><b>Mix Shader</b> of the two: Glass in the first slot, Transparent in the second, Factor = <b>Math › Maximum</b> of <b>Light Path</b> › Is Shadow Ray and Is Diffuse Ray.</li>
+    <li>Viewport Display › Color <span class="v">(0.70, 0.88, 0.80)</span> with Alpha <span class="v">0.22</span>, so you can see the ship in Solid view.</li>
+  </ol>
+  <aside class="why"><span class="tag">Why the Light Path trick</span><p>With plain glass Cycles has to find each light <i>through</i> the glass by chance, which is slow and noisy, and with caustics off the inside stays black. Letting shadow and diffuse rays pass straight through lights the ship as if the bottle weren't there, while the camera still sees real glass.</p></aside>
+
+  <h3 id="figurehead-s14-check">Step 17 · Check every object</h3>
+  <ol class="steps">
+    <li>On each object: Edit Mode, <b>Select › Select All by Trait › Non Manifold</b> should select nothing (with modifiers applied in a copy, or check the evaluated counts below). The figurehead's back and the bow face should both be flat: in a side view (Numpad <kbd>1</kbd>) each is one straight vertical line, at X 11.83 and 11.84. If the mast shows an open ring at its foot, its profile doesn't start on the axis; if the wheel rim shows two, its profile loop isn't closed.</li>
+    <li>Overlays › <b>Statistics</b> and the Sidebar's Dimensions should match:</li>
+  </ol>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Object</th><th>Vertices</th><th>Faces</th><th>Size X × Y × Z (m)</th></tr></thead>
+    <tbody class="n">
+      <tr><td>Hull</td><td>244</td><td>242</td><td>23.36 × 7.36 × 5.81</td></tr>
+      <tr><td>Mast</td><td>42</td><td>48</td><td>0.77 × 0.77 × 13.28</td></tr>
+      <tr><td>Yard</td><td>42</td><td>48</td><td>0.35 × 10.24 × 0.35</td></tr>
+      <tr><td>Yard_Lower</td><td>42</td><td>48</td><td>0.32 × 10.72 × 0.32</td></tr>
+      <tr><td>Sail</td><td>3182</td><td>6360</td><td>1.02 × 9.40 × 8.38</td></tr>
+      <tr><td>Wheel_Rim</td><td>64</td><td>64</td><td>0.11 × 1.86 × 1.86</td></tr>
+      <tr><td>Wheel_Hub · Axle · Pedestal · 4 Spokes</td><td>18 · 12 · 8 · 4 × 12</td><td>24 · 8 · 6 · 4 × 8</td><td>—</td></tr>
+      <tr><td>Figurehead_Unicorn</td><td>126</td><td>132</td><td>2.33 × 0.78 × 2.63</td></tr>
+      <tr><td>Bottle</td><td>354</td><td>368</td><td>44.45 × 18.59 × 18.59</td></tr>
+      <tr><td>Bottle_Cork</td><td>98</td><td>112</td><td>4.15 × 4.51 × 4.51</td></tr>
+    </tbody>
+  </table></div>
+  <aside class="file"><span class="tag">In your file</span><p>All 15 objects are closed solids: 0 non-manifold edges with their modifiers applied, 7492 faces in total (6360 of them the sail); the hull is shaded smooth by angle, everything else flat. The scripts are in <span class="path">06-figurehead/scripts/</span>: <span class="path">loft.py</span> (the slice-lofting and lathe helpers), <span class="path">hull.py</span> (the hull's shape), <span class="path">build_ship.py</span>, <span class="path">unicorn_mesh.py</span>, <span class="path">build_figurehead.py</span>, <span class="path">build_bottle.py</span>, <span class="path">sky_image.py</span>, <span class="path">studio.py</span>, <span class="path">render.py</span> and the two blueprint scripts for the ship file, and <span class="path">build_unicorn.py</span>, <span class="path">unicorn_studio.py</span> for <span class="path">unicorn.blend</span>; <span class="path">ortho_views.py</span> makes the orthographic views of all three subjects, and <span class="path">process_views.py</span> with <span class="path">label_process.py</span> the building pictures in <span class="path">assets/process/</span>.</p></aside>
+
+  <h3 id="figurehead-s15-sets">Step 18 · Studio set and sky set</h3>
+  <p>This project renders in two places: a grey studio and a night storm. The ship is dark, so the studio is light; in the storm, cold lights from the front and from where the lightning is pick out its edges. Each set has its own World and its own collection, and you switch between them before rendering a camera.</p>
+  <h4>Studio set (collection <code>Studio Set</code>, world <code>World_Studio</code>)</h4>
+  <ul>
+    <li><b>World</b>: Texture Coordinate (Generated) › Separate XYZ (Z) › Color Ramp from <span class="v">(0.34, 0.345, 0.36)</span> at 0 to <span class="v">(0.10, 0.103, 0.112)</span> at 0.45 › Background, Strength 1: light grey, darker overhead.</li>
+    <li><b>Floor</b>: an 800 × 800 m plane at Z −0.196, under the bottle's lowest facet. Noise Texture (Object coordinates, Scale 0.06, Detail 6) mixing <span class="v">(0.30, 0.305, 0.315)</span> and <span class="v">(0.36, 0.365, 0.375)</span> into Base Color, and through a Map Range (0.3–0.7 to 0.3–0.6) into Roughness: pale polished concrete.</li>
+    <li><b>No horizon line</b>: Object coordinates › Vector Math <b>Length</b> › Map Range <span class="v">32–85</span> to 0–1 › Factor of a Mix Shader between the floor and a <b>Transparent BSDF</b>. Far away the floor fades out into the world colour.</li>
+  </ul>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Light</th><th>Shape and size</th><th>Power</th><th>Color</th><th>Position → aimed at</th></tr></thead>
+    <tbody>
+      <tr><td>Key_Softbox</td><td>Rectangle 22 × 16 m</td><td class="n">42000 W</td><td class="n">(1.0, 0.95, 0.88)</td><td class="n">(36, −54, 48) → (6, 0, 9)</td></tr>
+      <tr><td>Fill_Panel</td><td>Square 26 m</td><td class="n">11000 W</td><td class="n">(0.90, 0.95, 1.0)</td><td class="n">(−46, −42, 18) → (4, 0, 10)</td></tr>
+      <tr><td>Rim_Strip_Bow</td><td>Rectangle 32 × 5 m</td><td class="n">26000 W</td><td class="n">(1.0, 0.97, 0.92)</td><td class="n">(46, 36, 24) → (10, 0, 10)</td></tr>
+      <tr><td>Rim_Strip_Stern</td><td>Rectangle 32 × 5 m</td><td class="n">20000 W</td><td class="n">(1.0, 0.97, 0.92)</td><td class="n">(−44, 36, 24) → (−4, 0, 10)</td></tr>
+      <tr><td>Top_Disk</td><td>Disk 34 m</td><td class="n">24000 W</td><td class="n">(1.0, 0.98, 0.95)</td><td class="n">(8, 0, 66) → straight down</td></tr>
+      <tr><td>Figurehead_Accent</td><td>Rectangle 5 × 3 m</td><td class="n">4200 W</td><td class="n">(1.0, 0.95, 0.88)</td><td class="n">(24, −16, 14) → (12.8, 0, 5)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Untick <b>Camera</b> and <b>Transmission</b> under each light's Object Properties › Visibility: the softboxes light the ship and shine in the glass as reflections, but you never see one directly or through the bottle.</p>
+  <h4>Sky set (collection <code>Sky Set</code>, world <code>World_Sky</code>)</h4>
+  <ul>
+    <li><b>Sky image</b>: <span class="path">assets/textures/sky/sky_background.jpg</span>, a 6144 × 3072 painted night storm: heavy blue-grey clouds, forked lightning glowing inside them, slanted rain streaks over everything, and dark misty land below the horizon that fades into the sky without a hard line. It is only a picture: there are no rain or lightning objects, no water and no ground. <span class="path">scripts/sky_image.py</span> paints it with Python (numpy and Pillow) and puts the bolts just beside the bottle in the two directions the sky cameras look. The light day sky of the previous version is kept in <span class="path">sky/v2_day_sky/</span>, and the darker one made for the white unicorn in <span class="path">sky/v1_dark_sky/</span>.</li>
+    <li><b>World</b>: <b>Environment Texture</b> with the sky image › Background, Strength 1. No Mapping node: the image is used as painted, so its lightning stays where the cameras look. The same image is the backdrop <i>and</i> a dim, cold fill light.</li>
+  </ul>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Light (Sun lamps)</th><th>Strength</th><th>Angle</th><th>Color</th><th>Shines from → toward</th></tr></thead>
+    <tbody>
+      <tr><td>Storm_Key</td><td class="n">2.2</td><td class="n">8°</td><td class="n">(0.72, 0.80, 1.0)</td><td class="n">(40, −46, 34) → (6, 0, 6)</td></tr>
+      <tr><td>Lightning_West</td><td class="n">3.2</td><td class="n">6°</td><td class="n">(0.82, 0.88, 1.0)</td><td class="n">(−44, 40, 26) → (6, 0, 6)</td></tr>
+      <tr><td>Lightning_East</td><td class="n">2.6</td><td class="n">6°</td><td class="n">(0.82, 0.88, 1.0)</td><td class="n">(48, −36, 26) → (6, 0, 6)</td></tr>
+    </tbody>
+  </table></div>
+  <aside class="why"><span class="tag">Why sun lamps in the storm</span><p>A big area light shows up in the glass as a flat white rectangle, which looks wrong in a storm. A sun lamp has no shape, so the glass only shows soft glints, while the near-black hull still catches bright edges from the two lightning directions behind it. Turning the area lights' glossy visibility off instead would also remove those highlights on the hull, and the ship would vanish into the dark.</p></aside>
+  <aside class="why"><span class="tag">Why two Worlds instead of one</span><p>A World is both the background and the light that comes from everywhere. The studio needs an even grey so the softboxes shape the ship; the sky set needs the dark storm. Keeping two Worlds (click the shield icon, <i>Fake User</i>, on the unused one so Blender keeps it when you save) lets you swap the whole mood with one menu.</p></aside>
+  <aside class="file"><span class="tag">In your file</span><p>The sky is painted by <span class="path">scripts/sky_image.py</span>. <span class="path">scripts/render.py</span> switches sets for you: cameras named <code>Cam_0n_Studio_…</code> render with World_Studio and the studio lights, cameras named <code>Cam_0n_Sky_…</code> with World_Sky and the three storm suns. <code>Cam_nn_Ship_…</code> leaves the bottle out of a studio render and <code>Cam_nn_Bottle_…</code> leaves the ship out.</p></aside>
+
+  <h3 id="figurehead-s16-render">Step 19 · Cameras and render</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Camera</th><th>Set</th><th>Location</th><th>Looks at</th><th>Focus empty at</th><th>Lens</th><th>F-stop</th></tr></thead>
+    <tbody>
+      <tr><td>Cam_01_Studio_Front_34</td><td>studio</td><td class="n">(54.3, −52.1, 20.6)</td><td class="n">(8.5, 0, 8.2)</td><td class="n">(8, −6, 6)</td><td class="n">46</td><td class="n">8</td></tr>
+      <tr><td>Cam_02_Studio_Side_Profile</td><td>studio</td><td class="n">(9.5, −85, 10.2)</td><td class="n">(9.5, 0, 9)</td><td class="n">(6, 0, 6)</td><td class="n">62</td><td class="n">11</td></tr>
+      <tr><td>Cam_03_Studio_Figurehead</td><td>studio</td><td class="n">(18.6, −6.2, 7.4)</td><td class="n">(12.2, 0, 4.5)</td><td class="n">(13, −0.3, 4.9)</td><td class="n">48</td><td class="n">5.6</td></tr>
+      <tr><td>Cam_04_Sky_Low_Hero</td><td>sky</td><td class="n">(56.6, −39.1, 2)</td><td class="n">(9, 0, 8.8)</td><td class="n">(12, 0, 5)</td><td class="n">42</td><td class="n">8</td></tr>
+      <tr><td>Cam_05_Sky_Stern_34</td><td>sky</td><td class="n">(−49, 44, 11)</td><td class="n">(8, 0, 9.6)</td><td class="n">(−6, 0, 6)</td><td class="n">44</td><td class="n">8</td></tr>
+      <tr><td>Cam_06_Sky_Figurehead_Below</td><td>sky</td><td class="n">(17.4, −4.6, 3.2)</td><td class="n">(12.2, 0, 5.6)</td><td class="n">(13, −0.3, 4.9)</td><td class="n">40</td><td class="n">5.6</td></tr>
+      <tr><td>Cam_07_Ship_Front_34</td><td>studio, no bottle</td><td class="n">(36.1, −30.6, 8.8)</td><td class="n">(2.5, 0, 7.6)</td><td class="n">(10, 0, 4)</td><td class="n">38</td><td class="n">8</td></tr>
+      <tr><td>Cam_08_Ship_Stern_34</td><td>studio, no bottle</td><td class="n">(−34, −28.9, 15.6)</td><td class="n">(0, 0, 7.4)</td><td class="n">(−8, 0, 4)</td><td class="n">36</td><td class="n">8</td></tr>
+      <tr><td>Cam_09_Bottle_34</td><td>studio, no ship</td><td class="n">(54.3, −52.1, 20.6)</td><td class="n">(8.5, 0, 8.2)</td><td class="n">(18, −7, 9)</td><td class="n">46</td><td class="n">8</td></tr>
+      <tr><td>Cam_10_Bottle_Mouth</td><td>studio, no ship</td><td class="n">(72, −23.8, 17.5)</td><td class="n">(12.5, 0, 8.8)</td><td class="n">(31, 0, 9.1)</td><td class="n">52</td><td class="n">11</td></tr>
+    </tbody>
+  </table></div>
+  <ol class="steps">
+    <li>Aim each camera at its "looks at" point (a <b>Track To</b> constraint on a helper empty, applied, or place it by eye), turn on Depth of Field and pick its focus empty. Keep them in <code>Render Cameras</code> › <code>Camera Focus Targets</code>. Cameras 03 and 06 stand <b>inside</b> the bottle, so no edge of the glass crosses the figurehead.</li>
+    <li>Render tab: <b>Cycles</b>, GPU, Noise Threshold <span class="v">0.015</span>, Max Samples <span class="v">192</span>, Denoise on, Max Bounces, Transmission and Transparent <span class="v">16</span> (light crosses four glass surfaces on its way through the bottle and back), Caustics off, Clamping Indirect <span class="v">4</span>. Color Management: AgX, <b>Punchy</b>, Exposure <span class="v">0</span>.</li>
+    <li>Output 1920 × 1080 PNG. For a studio camera: World <code>World_Studio</code>, <code>Studio Set</code> rendering, <code>Sky Set</code> not. For a sky camera, the other way round. Render each one into <span class="path">06-figurehead/renders/</span> with the camera's name (the ship alone into <span class="path">renders/ship/</span>, the bottle alone into <span class="path">renders/bottle/</span>). Before re-rendering after a change, move the old set into a version folder, as in the other projects: <span class="path">renders/v1_lofted_unicorn/</span> holds the first renders (a unicorn lofted from slices, with a gold horn), <span class="path">renders/v2_cream_unicorn/</span> the second (wooden colours, cream unicorn, 15 m ship, no bottle) and <span class="path">renders/v3_tall_mast_day_sky/</span> the third (a 20 m mast, a bigger bottle without a cork, a light day sky). <span class="path">renders/unicorn/</span> holds the six renders of <span class="path">unicorn.blend</span>, the unicorn alone on a grey wall; its cream version is in <span class="path">v1_cream/</span> inside it.</li>
+  </ol>
+</div>
+<figure class="wide" style="max-width:900px"><img src="img/fh_cam06.jpg" width="900" height="506" alt="The unicorn figurehead seen from below against the night storm, a lightning bolt behind its golden horn, the dark bow and the burgundy sail beside it" loading="lazy"><figcaption>Cam_06_Sky_Figurehead_Below: the figurehead from below, from inside the bottle.</figcaption></figure>
+<div class="grid2 wide">
+  <figure><img src="img/sh_cam08.jpg" width="900" height="506" alt="The dark ship from behind: deck, steering wheel and the back of the sail" loading="lazy"><figcaption><span class="path">renders/ship/Cam_08_Ship_Stern_34.png</span></figcaption></figure>
+  <figure><img src="img/bo_cam10.jpg" width="900" height="506" alt="The empty bottle seen toward its mouth" loading="lazy"><figcaption><span class="path">renders/bottle/Cam_10_Bottle_Mouth.png</span></figcaption></figure>
+</div>
+<div class="col">
+  <h4>Check your result</h4>
+  <ul class="checklist">
+    <li>The hull is a loft: XZ slices with the same 16 points in the same order, bridged along Y, the outer slice closed with quads, mirrored across Y; its top inset and extruded down for the deck. Every face is a quad, shaded smooth by angle.</li>
+    <li>The unicorn is one half of 75 points and 66 facets with a Mirror on Y, and it lies on all five orthographic views.</li>
+    <li>The finished hull is 23.4 m long and 7.4 m wide, its rail rises toward bow and stern, and the deck sits 1.1 m below the rail inside an even bulwark left by the inset.</li>
+    <li>Cut across the middle, the front half of the hull mirrors the back half: from the side and from above, the bow ends like the stern. At its top is one small flat vertical face at X 11.84, and the unicorn's flat back polygon sits on it, centred on Y 0, with no extra timber and no view into the hollow head.</li>
+    <li>Black head, neck and ears, a grey mane from the top of the flat back over the poll to the forehead, a red eye on each side and a golden horn; ebony hull, charcoal spars, burgundy sail.</li>
+    <li>The bottle is one 24-point line spun in 16 steps, with two walls, lying on a flat facet; the keel rests on the inside of that facet and nothing of the ship touches the glass anywhere else. A cork, spun the same way, closes the mouth without touching the glass.</li>
+    <li>One mast with two yards, one square sail tied to each at 8 evenly spaced points and filled by the cloth simulation, and a steering wheel near the stern with its back to the bow. No rudder, no cabin, no bowsprit.</li>
+    <li>Three renders in the studio and three against the night storm, two of the ship and two of the bottle alone, six of the unicorn alone; five orthographic views each of the unicorn, the ship and the bottle and ten blueprint sheets in <span class="path">assets/reference</span>; nineteen building pictures in <span class="path">assets/process</span>; earlier versions in their <span class="path">v…</span> folders.</li>
+    <li>Select Non Manifold selects nothing on any object (modifiers applied); the hull is shaded smooth by angle, everything else flat.</li>
+  </ul>
+</div>
+</section>
+</main>
+</div>
+</body>
+</html>
