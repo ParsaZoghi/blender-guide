@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rain · Nine Scenes in Blender</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/guide.css">
+<script src="../assets/guide.js" defer></script>
+</head>
+<body>
+<div class="shell">
+<nav class="toc" aria-label="Chapters">
+  <h2>Chapters</h2>
+  <ol>
+    <li><a href="../index.html#start">How to use this guide</a></li>
+    <li><a href="../foundations/index.html#foundations">Part 1 · Foundations</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-interface">The interface</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-navigate">Moving around</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-space">3D space and units</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-objects">Objects and collections</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-transform">Move, rotate, scale</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-mesh">Meshes and Edit Mode</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-primitives">Primitives</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-modifiers">Modifiers</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-curves">Curves</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-materials">Materials and nodes</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-uv">UV maps</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-light">Lighting</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-camera">Cameras</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-render">Rendering</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-anim">Animation</a></li>
+    <li class="sub"><a href="../foundations/index.html#f-files">Files and habits</a></li>
+    <li><a class="p1" href="../01-basketball/index.html#court">Part 2 · Basketball court</a></li>
+    <li><a class="p2" href="../02-clothes/index.html#bench">Part 3 · Team benches</a></li>
+    <li><a class="p3" href="../03-fruits/index.html#fruits">Part 4 · Fruit table</a></li>
+    <li><a class="p4" href="../04-warmobile/index.html#warmobile">Part 5 · Warmobile</a></li>
+    <li><a class="p5" href="../05-ancient-theatre/index.html#theatre">Part 6 · Ancient Theatre</a></li>
+    <li><a class="p6" href="../06-figurehead/index.html#figurehead">Part 7 · Figurehead</a></li>
+    <li><a class="p7" href="../07-city/index.html#city">Part 8 · City block</a></li>
+    <li><a class="p8" href="../08-wheatgrass/index.html#wheat">Part 9 · Wheatgrass table</a></li>
+    <li><a class="p9" href="#rain">Part 10 · Rain</a></li>
+    <li class="sub"><a href="#rain-in-the-scene">What's in the scene</a></li>
+    <li class="sub"><a href="#rain-s1-file">Step 1 · New file, time and collections</a></li>
+    <li class="sub"><a href="#rain-s2-beach">Step 2 · The beach and the rainy sky</a></li>
+    <li class="sub"><a href="#rain-s3-table">Step 3 · The table set from Part 9</a></li>
+    <li class="sub"><a href="#rain-s4-canopy">Step 4 · The umbrella's canopy</a></li>
+    <li class="sub"><a href="#rain-s5-pole">Step 5 · The pole and the tilt</a></li>
+    <li class="sub"><a href="#rain-s6-pflow">Step 6 · Reading the 3ds Max setup</a></li>
+    <li class="sub"><a href="#rain-s7-drops">Step 7 · The drops</a></li>
+    <li class="sub"><a href="#rain-s8-deflect">Step 8 · Deflectors, wind and gravity</a></li>
+    <li class="sub"><a href="#rain-s9-beads">Step 9 · The beads</a></li>
+    <li class="sub"><a href="#rain-s10-bake">Step 10 · Bake the rain</a></li>
+    <li class="sub"><a href="#rain-s11-render">Step 11 · Cameras and rendering it yourself</a></li>
+    <li><a href="../reference/index.html#fix">When something goes wrong</a></li>
+    <li><a href="../reference/index.html#keys">Shortcut sheet</a></li>
+    <li><a href="../reference/index.html#glossary">Glossary</a></li>
+  </ol>
+</nav>
+
+<main>
+<section id="rain" class="part rain">
+<div class="col">
+  <div class="eyebrow">Part 10 · Project 09</div>
+  <h2>Rain: drops on a beach umbrella</h2>
+  <div class="meta"><span><b>File</b> <span class="path">projects/09-rain/rain.blend</span></span><span><b>Output</b> 5 stills and a 10-second animation (you render them)</span><span><b>Engine</b> Cycles</span><span><b>Mesh</b> 29 objects, 73766 faces, plus 2220 particles</span></div>
+  <p class="lede">A rainbow beach umbrella stands on the sand, tilted over the table, fruit plate and wheatgrass bowl from Part 9. Rain drops run over its cloth, are stopped by a deflector at the rim and fall to the sand, blown a little by the wind, while smaller beads collect on the cloth. The rain is a 3ds Max Particle Flow setup rebuilt with Blender's particle system.</p>
+</div>
+<figure class="wide"><img src="img/rn_preview.jpg" width="1400" height="788" alt="A Workbench preview: a tilted rainbow beach umbrella dotted with blue water drops, over a round table with a draped cloth, a plate of fruit and a bowl, on flat sand" loading="lazy"><figcaption><span class="path">renders/steps/07_animation_view.png</span>: a quick Workbench preview of what <code>Cam_05_Animation</code> sees on frame 200, the drops drawn blue so they show. The Cycles stills and the animation are not rendered yet: Step 11 gives the commands.</figcaption></figure>
+
+<div class="col">
+  <h3 id="rain-in-the-scene">What's in the scene</h3>
+  <p>Everything is in metres and seconds: <b>X</b> right, <b>Y</b> away from the front camera, <b>Z</b> up, with the sand at Z 0, at <b>24 fps</b>. The plan is written down in <span class="path">projects/09-rain/prompt.md</span>, and every number below lives in <span class="path">scripts/layout.py</span>.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Collection</th><th>What it is</th><th>Built with</th></tr></thead>
+    <tbody>
+      <tr><td><code>Beach</code></td><td>One wide plane of sand (no water)</td><td>a plane, a procedural sand material</td></tr>
+      <tr><td><code>Lights</code></td><td>One soft sun (the rainy sky does the rest)</td><td>a Sun light, the World</td></tr>
+      <tr><td><code>Table</code>, <code>Fruit Plate</code>, <code>Wheatgrass</code></td><td>The table set from Part 9, unchanged</td><td>Append</td></tr>
+      <tr><td><code>Umbrella</code></td><td>The canopy, one simple pole and its finial, all under the empty <code>Umbrella</code></td><td>a mesh of rings and columns, a cylinder, a sphere</td></tr>
+      <tr><td><code>Rain</code></td><td><code>Rain_Emitter</code>, the 14 <code>Deflector_</code> strips and the <code>Wind</code></td><td>a particle system, Collision, a force field</td></tr>
+      <tr><td><code>Particle Shapes</code></td><td><code>Drop_Shape</code> and <code>Bead_Shape</code>, excluded from the view layer</td><td>icospheres</td></tr>
+      <tr><td><code>Render Cameras</code></td><td>5 cameras, with <code>Camera Focus Targets</code> inside</td><td>cameras and empties</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="rain-s1-file">Step 1 · New file, time and collections</h3>
+  <ol class="steps">
+    <li><b>File › New › General</b>, delete the cube, camera and light. Save as <span class="path">projects/09-rain/rain.blend</span>. <b>Scene</b> tab › Units: Metric, Unit Scale <span class="v">1.0</span>.</li>
+    <li><b>Output</b> tab › Frame Rate <span class="v">24</span>. Frame Start <span class="v">51</span>, End <span class="v">290</span>: 240 frames, 10 seconds. Make the collections from the table above.</li>
+  </ol>
+  <aside class="why"><span class="tag">Why the animation starts at frame 51</span><p>In 3ds Max the drops are born from frame −50, so the umbrella is already wet when the animation starts at 0. Blender's particles can't be simulated before frame 1, so every 3ds Max frame moves up by 51: the simulation runs from frame 1, and frames 1 to 50 are the run-up nobody sees.</p></aside>
+
+  <h3 id="rain-s2-beach">Step 2 · The beach and the rainy sky</h3>
+  <ol class="steps">
+    <li><b>Add › Mesh › Plane</b>, Size <span class="v">400</span>, at the origin. Name it <code>Sand</code>. There is no water anywhere.</li>
+    <li>Material <b>Mat_Beach_Sand</b>, Roughness <span class="v">0.92</span>. <b>Colour</b>: a Noise texture (Object coordinates, Scale <span class="v">0.35</span>, Detail 4, Roughness 0.55) into a Color Ramp from <span class="v">(0.36, 0.25, 0.13)</span> at 0.35 to <span class="v">(0.46, 0.35, 0.20)</span> at 0.70: large patches of two sand tones. A Voronoi (Scale <span class="v">900</span>, F1) Color into a second ramp from <span class="v">(0.22, 0.17, 0.11)</span> to <span class="v">(0.62, 0.55, 0.42)</span>: single dark and pale grains. A <b>Mix</b> (Color, <b>Overlay</b>, Factor <span class="v">0.35</span>) of the two › Base Color.</li>
+    <li><b>Relief</b>, as bump only: a Wave texture (Bands along Y, Scale <span class="v">0.9</span>, Distortion 6, Detail 2) › Bump (Strength 0.25, Distance 0.01) for wind ripples, chained into a second Bump (Strength 0.35, Distance 0.0006) fed by the Voronoi Distance for the grains › Normal.</li>
+    <li><b>No hard horizon</b>: Camera Data › View Distance › Map Range (<span class="v">30</span> to <span class="v">160</span> m, Smooth Step) times Light Path › Is Camera Ray › the Factor of a Mix Shader between the sand and an Emission in the sky's horizon colour <span class="v">(0.50, 0.52, 0.54)</span>, Strength 1.5. Far away the sand melts into the haze; only the camera sees this, so it lights nothing.</li>
+    <li><b>World</b> <code>Rainy_Sky</code>: Texture Coordinate › Generated › Separate XYZ › Z › Color Ramp from <span class="v">(0.50, 0.52, 0.54)</span> at 0 (the pale haze at the horizon) to <span class="v">(0.20, 0.24, 0.30)</span> at 0.45 (grey-blue rain clouds overhead) › Background, Strength <span class="v">1.5</span>.</li>
+    <li><b>Add › Light › Sun</b> <code>Sun_Overcast</code>: Strength <span class="v">2.2</span>, Angle <span class="v">30°</span> (a big soft sun behind thin cloud), colour (1.0, 0.97, 0.92). Point it almost straight down, a little forward and to the left (its light travels along (−0.12, −0.22, −1)), so the umbrella's shadow falls over the table.</li>
+  </ol>
+
+  <h3 id="rain-s3-table">Step 3 · The table set from Part 9</h3>
+  <ol class="steps">
+    <li><b>File › Append</b>, open <span class="path">08-wheatgrass/wheatgrass.blend</span> › <b>Collection</b>, and pick <code>Table</code>, <code>Fruit Plate</code> and <code>Wheatgrass</code> (its <code>Soil Cutter</code> comes along inside it). They keep their places: the table stands at the origin on the sand, its cloth, plate, fruit and bowl on top, the grass still growing as hair.</li>
+    <li>Copy the images they use (linen, soil, the plate and fruit skins) into <span class="path">09-rain/assets/textures/</span> under the same folder names and repoint them there, so this project doesn't depend on Part 9's folder.</li>
+  </ol>
+
+  <h3 id="rain-s4-canopy">Step 4 · The umbrella's canopy</h3>
+  <p>The umbrella follows the photo on the left, without the three parts marked on the right: the wind vent (the small second canopy on top), the closing strap and the hanging flap. It also has no ribs, stretchers or runner under the cloth: the canopy sits on one simple pole.</p>
+</div>
+<figure class="wide" style="max-width:910px"><img src="img/rn_umbrella_ref.jpg" width="910" height="253" alt="Left: a rainbow beach umbrella on a beach. Right: the same photo with the top vent, a strap and a flap circled as parts to leave out" loading="lazy"><figcaption><span class="path">assets/reference/umbrella_photo.jpg</span> and <span class="path">umbrella_parts_left_out.jpg</span>.</figcaption></figure>
+<div class="col">
+  <p>The canopy is one mesh of <b>rings</b> (from the apex out) and <b>columns</b> (round the pole): 14 panels of 4 columns each, 56 columns in all, and rings at <span class="v">0, 0.12, 0.25, 0.40, 0.55, 0.70, 0.85, 0.985, 1.0</span> of the radius. A point on ring <i>t</i>, a fraction <i>u</i> of the way across its panel (0 on a rib, 0.5 in the middle), sits at:</p>
+  <ul>
+    <li>height <span class="v">z = 2.45 − 0.5 t<sup>1.7</sup> − 0.03 sin(πu) t + 0.04 sin(πu) s</span>: a dome 0.5 m deep, the cloth dipping 3 cm between ribs;</li>
+    <li>radius <span class="v">r = 1.6 t (1 − 0.06 sin(πu) s)</span>: 3.2 m across,</li>
+  </ul>
+  <p>where <span class="v">s = ((t − 0.55) / 0.45)²</span> beyond the middle ring (0 inside it) grows to 1 at the rim: that is the <b>scallop</b>, the rim curving in and up between the rib tips.</p>
+  <ol class="steps">
+    <li>Build it by hand: <b>Add › Mesh › Circle</b>, 56 vertices, fill <b>Triangle Fan</b>, Radius 0.192 (ring 0.12), its centre raised to the apex; then extrude the outer edge ring by ring (<kbd>E</kbd>, scale <kbd>S</kbd>, move down <kbd>G</kbd> <kbd>Z</kbd>) to the radii and heights above, and pull the rim vertices of each panel in and up to make the scallop. (The script places every vertex from the two formulas.)</li>
+    <li>Name it <code>Umbrella_Canopy</code>, <b>Shade Smooth</b>, parent it to the empty <code>Umbrella</code> (Step 5). Add <b>Solidify</b> (Thickness <span class="v">0.002</span>, Offset −1, Even Thickness): a thin cloth that thickens downward.</li>
+    <li><b>Colours</b>: 8 material slots. Select each panel's faces (4 columns, apex to the last ring but one) and assign them in this order round the canopy, twice: red <span class="v">(0.79, 0.012, 0.021)</span>, yellow <span class="v">(0.955, 0.68, 0.007)</span>, teal <span class="v">(0.045, 0.58, 0.58)</span>, blue <span class="v">(0.007, 0.06, 0.64)</span>, sky blue <span class="v">(0.06, 0.40, 0.87)</span>, green <span class="v">(0.021, 0.35, 0.06)</span>, orange <span class="v">(0.91, 0.19, 0.010)</span>. The last, narrow band (rings 0.985 to 1.0, 2.4 cm) gets the white hem <span class="v">(0.85, 0.85, 0.83)</span>.</li>
+    <li>Each fabric material: Principled, Roughness <span class="v">0.45</span>, Sheen Weight 0.3 tinted with the panel colour, mixed (Mix Shader, Factor <span class="v">0.25</span>) with a <b>Translucent BSDF</b> in the same colour, so a little daylight shines through the cloth, as it does under a real umbrella.</li>
+  </ol>
+</div>
+<div class="grid2 wide">
+  <figure><img src="img/rn_step1.jpg" width="900" height="506" alt="The canopy seen from above at an angle with a wireframe over it: rings and columns, 14 coloured panels, a scalloped rim with a white hem" loading="lazy"><figcaption>1 · The canopy mesh: rings and columns, 14 panels in 7 repeating colours, the scalloped rim and its white hem.</figcaption></figure>
+  <figure><img src="img/rn_step2.jpg" width="900" height="506" alt="The finished umbrella, tilted, its shadow falling over the table with its draped cloth, plate and bowl" loading="lazy"><figcaption>2 · The finished umbrella: the canopy on one simple pole, leaning 15° over the table set from Part 9.</figcaption></figure>
+</div>
+<div class="col">
+
+  <h3 id="rain-s5-pole">Step 5 · The pole and the tilt</h3>
+  <ol class="steps">
+    <li><b>The tilt</b>: <b>Add › Empty › Plain Axes</b>, name it <code>Umbrella</code>, at <span class="v">(0.45, 0.95, 0)</span>: the foot of the pole, behind the table to the right. Every umbrella part is its child, built standing up straight along the empty's Z. Then tilt the empty <span class="v">15°</span> toward the table's centre (about the horizontal axis at right angles to that direction) and turn it <span class="v">6°</span> about its own Z, so a panel faces the front camera. Its rotation ends up as Euler ≈ <span class="v">(12.9°, −7.7°, 5.1°)</span>.</li>
+    <li><b>Pole</b> <code>Umbrella_Pole</code>: a 16-sided cylinder, Radius <span class="v">0.016</span>, from Z <span class="v">−0.35</span> (pushed into the sand) to <span class="v">2.48</span>. Material <b>Mat_Umbrella_Aluminium</b>: (0.80, 0.80, 0.82), Metallic 1, Roughness 0.3.</li>
+    <li><b>Finial</b>: a UV sphere, Radius <span class="v">0.028</span>, at Z <span class="v">2.485</span>, capping the pole just above the cloth. Material <b>Mat_Umbrella_White_Plastic</b> (0.80, 0.80, 0.78), Roughness 0.4. That is all: no ribs, stretchers, runner or hub, no vent, strap or flap.</li>
+  </ol>
+
+  <h3 id="rain-s6-pflow">Step 6 · Reading the 3ds Max setup</h3>
+  <p>The rain was designed in 3ds Max's <b>Particle Flow</b>: screenshots of every operator are in <span class="path">assets/reference/3dsmax_particle_flow/</span>. A PF Source feeds two independent birth events, and Event 01 hands its drops on to two more events when a test is true:</p>
+</div>
+<figure class="wide" style="max-width:900px"><img src="img/rn_pflow.jpg" width="900" height="485" alt="3ds Max Particle View: PF Source 01 feeding Event 01 (birth, material, force, position object, speed by surface, collision, spawn, shape, display) and Event 04 (birth, material, position object, shape, display); Event 01's collision test leads to Event 02 (speed along icon arrow) and its spawn test to Event 03 (scale, delete by age)" loading="lazy"><figcaption><span class="path">01-overview.png</span>: the final Particle Flow. Event 01 is the sliding drops, Event 02 the falling drops, Event 03 their trail, Event 04 the beads that stay put.</figcaption></figure>
+<div class="col">
+  <p>Blender's particle system has no events: a particle can't switch to a new set of rules when a test is true. Each event becomes something the physics does by itself:</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>3ds Max</th><th>Values</th><th>Blender</th></tr></thead>
+    <tbody>
+      <tr><td>Event 01 · Birth 01</td><td class="n">−50 to 220, amount 220</td><td><code>Rain_Drops</code>: Number <span class="v">220</span>, Frame Start 1, End 290 (shifted +51)</td></tr>
+      <tr><td>Position Object 01</td><td>the umbrella, surface</td><td>Emit From <b>Faces</b> of <code>Rain_Emitter</code>, a copy of the canopy 12 mm above it</td></tr>
+      <tr><td>Speed By Surface 01</td><td class="n">12, var 7, parallel to surface</td><td>no starting push (Velocity 0): gravity pulls each drop straight down the slope and <b>Collision</b> on the canopy (Friction 0.55) holds it to a steady ~0.2 m/s</td></tr>
+      <tr><td>Force 01</td><td>Wind01, Gravity01, 1000 %</td><td>a gentle <b>Wind</b> force field (Strength 0.6), the scene's <b>Gravity</b>; Field Weights all 1</td></tr>
+      <tr><td>Collision 01</td><td>Deflector01 + 02</td><td>14 <b>Collision</b> strips <code>Deflector_01</code>…<code>14</code>, one round each panel's rim</td></tr>
+      <tr><td>Event 02 · Speed 01</td><td class="n">along icon arrow, 130</td><td>the deflector stops the slide; gravity and the wind take the drop down</td></tr>
+      <tr><td>Spawn 01 › Event 03</td><td class="n">50/s, Scale 92 %, Delete by age 15±8</td><td>a trail of 6 shrinking spheres built into <code>Drop_Shape</code>, which keeps turning with the drop (Rotation Velocity, <b>Dynamic</b>) so the head leads</td></tr>
+      <tr><td>Shape 01</td><td class="n">Sphere 20-sides, 2.0, var 40 %</td><td>Render As <b>Object</b> <code>Drop_Shape</code> (20-face icospheres), Size <span class="v">0.007</span>, Randomize Size 0.4</td></tr>
+      <tr><td>Event 04 · Birth 02</td><td class="n">−50 to 200, amount 2000</td><td><code>Rain_Beads</code> on the canopy itself: Number <span class="v">2000</span>, Frame 1 to 251, Physics <b>None</b></td></tr>
+      <tr><td>Shape 02</td><td class="n">Sphere 20-sides, 1.4, var 40 %</td><td><code>Bead_Shape</code>, Size <span class="v">0.0049</span> (0.7 × the drops), Randomize Size 0.4</td></tr>
+      <tr><td>Material Static, Display</td><td>02 – Default, Geometry</td><td><b>Mat_Rain_Water</b> on the shapes; Viewport Display › Display As <b>Rendered</b></td></tr>
+      <tr><td>(no ground)</td><td>—</td><td>the sand's Collision has <b>Kill Particles</b> on</td></tr>
+    </tbody>
+  </table></div>
+  <aside class="why"><span class="tag">Why the trail is part of the drop's shape</span><p>In 3ds Max, Spawn leaves a copy behind every frame that shrinks by 8 % and dies after about 15 frames: together they make a tapering tail behind the drop. Blender's particles can't give birth to particles, so the tail is modelled into the instanced object instead, and the particle's rotation keeps turning it to point back along the drop's path: the big head leads, the tail follows. On the cloth it reads as the wet streak behind a running drop; in the air as the streak of a falling one.</p></aside>
+
+  <h3 id="rain-s7-drops">Step 7 · The drops</h3>
+  <ol class="steps">
+    <li><b>The water</b>: material <b>Mat_Rain_Water</b>: Principled, Base Color (0.92, 0.96, 1.0), Roughness <span class="v">0.02</span>, IOR <span class="v">1.33</span>, Transmission Weight <span class="v">1</span>: clear water.</li>
+    <li><b>The drop</b>: <b>Add › Mesh › Ico Sphere</b>, Subdivisions <span class="v">1</span> (12 vertices, 20 faces: 3ds Max's "Sphere 20-sides"), Radius 1. Add six more behind it along <b>+Z</b>, at Z <span class="v">0.6, 1.2 … 3.6</span>, each <span class="v">0.88</span> times the size of the one before (0.92<sup>1.5</sup>). Join them (<kbd>Ctrl</kbd>+<kbd>J</kbd>), Shade Smooth, the water material, name it <code>Drop_Shape</code>, and put it in <code>Particle Shapes</code>. Untick that collection's checkbox in the Outliner (exclude it): the particles still use it, but it isn't drawn at the origin.</li>
+    <li><b>The emitter</b>: duplicate the canopy (<kbd>Shift</kbd>+<kbd>D</kbd>), remove its materials and Solidify, and in Edit Mode push every vertex out along its normal by <span class="v">0.012</span> (<kbd>Alt</kbd>+<kbd>S</kbd>). Name it <code>Rain_Emitter</code>, Display As <b>Wire</b>. The drops are born 12 mm above the cloth, so they never start inside it.</li>
+    <li>Select <code>Rain_Emitter</code> › Particles tab › <b>+</b>, type <b>Emitter</b>, name <code>Rain_Drops</code>, Seed 12345. <b>Emission</b>: Number <span class="v">220</span>, Frame Start <span class="v">1</span>, End <span class="v">290</span>, Lifetime 1000; Source: Faces, Random, Even Distribution.</li>
+    <li><b>Velocity</b>: Normal 0, Tangent <span class="v">0</span>, Randomize <span class="v">0</span>: the drops start at rest, so nothing pushes them across the slope. <b>Physics</b>: Newtonian, Mass 1, Size <span class="v">0.007</span>, Random Size <span class="v">0.4</span>, Size Deflect on (the drop rests on its edge, not its centre), Integration Subframes <span class="v">4</span>.</li>
+    <li><b>Rotation</b> on, Orientation Axis <b>Velocity / Hair</b>, Randomize 0, and <b>Dynamic</b> on: every frame the drop turns so its −Z points where it is going, head first, its trail (along +Z) streaming behind, down the slope and then straight down when it falls. <b>Render</b>: Render As <b>Object</b>, Instance Object <code>Drop_Shape</code>. <b>Viewport Display</b>: Display As <b>Rendered</b>. <b>Field Weights</b>: Gravity 1, Wind 1.</li>
+    <li><b>Make the cloth a floor for them</b>: select <code>Umbrella_Canopy</code> › Physics tab › <b>Collision</b>: Particle Damping <span class="v">1</span> (no bounce), Friction <span class="v">0.55</span>, Thickness Outer <span class="v">0.002</span>, all Randomize 0. Move the Collision modifier to the top of the stack, above Solidify, so the drops collide with the top of the cloth.</li>
+  </ol>
+  <aside class="warn"><span class="tag">Be aware</span><p>Without <b>Dynamic</b>, Blender turns each particle only once, when it is born, and never again: the drops then slide sideways or tail first and fall lying on their side. Dynamic keeps them turned along their path.</p></aside>
+  <aside class="why"><span class="tag">Why friction gives Speed By Surface</span><p>3ds Max's Speed By Surface pins the drops to the surface at a steady 12 units a second. Blender lets gravity pull them down the slope instead, and every frame the collision with the cloth takes a share of their speed away (Friction 0.55). The two balance at about <span class="v">0.2</span> m/s, a slow, steady slide straight down the slope (within about 7° of the steepest way down). More friction slows the drops; less lets them race to the rim.</p></aside>
+</div>
+<div class="grid2 wide">
+  <figure><img src="img/rn_step3.jpg" width="900" height="506" alt="The umbrella with its emitter drawn light blue over the canopy and a red strip hanging round the whole scalloped rim" loading="lazy"><figcaption>3 · <code>Rain_Emitter</code> (light blue, 12 mm above the cloth) and the 14 deflector strips (red) round the rim.</figcaption></figure>
+  <figure><img src="img/rn_step4.jpg" width="900" height="506" alt="The canopy from above with small blue drops, each with a short tapering tail, scattered over the panels" loading="lazy"><figcaption>4 · Frame 120: the drops run head first down the slope, each trailing its tail.</figcaption></figure>
+</div>
+<div class="col">
+
+  <h3 id="rain-s8-deflect">Step 8 · Deflectors, wind and gravity</h3>
+  <ol class="steps">
+    <li><b>Deflectors</b>: for each of the 14 panels, a strip of 4 faces that follows that panel's scalloped rim, <span class="v">1.5</span> cm outside it, from <span class="v">1</span> cm above the rim to <span class="v">12</span> cm below it, hanging straight down (in world space, not tilted with the umbrella). Parent them to <code>Umbrella</code>, name them <code>Deflector_01</code> to <code>Deflector_14</code>, Display As Wire, in <code>Rain</code>.</li>
+    <li>On each: Physics › <b>Collision</b>, Particle Damping <span class="v">1</span>, Friction <span class="v">0</span>, Thickness Outer 0.005. Object › Visibility › Ray Visibility: untick everything (Camera, Shadow, Diffuse, Glossy, Transmission, Volume Scatter). They stay in the render, so the simulation behaves the same there, but no ray ever sees them.</li>
+    <li><b>Wind</b>: <b>Add › Force Field › Wind</b> at (−3, 1, 2.5), Rotation <span class="v">(90°, 0, −25°)</span>: it blows toward +X and a little toward the camera. Strength <span class="v">0.6</span>, Noise <span class="v">0.2</span>, Flow 0, Seed 7: a light breeze, so the drops still run down the slope and fall nearly straight.</li>
+    <li><b>Keep the wind off the grass</b>: select <code>Soil</code> › Particles › the wheatgrass hair › <b>Field Weights</b> › Wind <span class="v">0</span>.</li>
+    <li><b>Gravity</b>: Scene tab › Gravity on, <span class="v">(0, 0, −9.81)</span>. Blender has one gravity for the whole scene; 3ds Max's Gravity01 space warp is the same thing.</li>
+    <li><b>The sand</b>: select <code>Sand</code> › Physics › Collision, <b>Kill Particles</b> on, Thickness Outer 0.01: a drop that reaches the sand is gone.</li>
+  </ol>
+  <aside class="why"><span class="tag">Why the deflectors are strips at the rim</span><p>A drop that slides off the rim keeps moving outward. The strip just outside the rim catches it: Damping 1 takes away all its speed into the strip, Friction 0 leaves its speed along it, and from there only gravity and the wind act on it, so it drops almost straight down, as 3ds Max's "Speed: along icon arrow" sends it. In the baked rain a falling drop takes about half a second to reach the sand, falls within about 3° of vertical and drifts about 0.12 m with the wind.</p></aside>
+  <aside class="warn"><span class="tag">Be aware</span><p>Force fields also bend hair while Blender draws it, even with no hair dynamics. With the wind on, the Part 9 wheatgrass lies flat across the table; its Wind field weight of 0 keeps it standing.</p></aside>
+</div>
+<div class="grid2 wide">
+  <figure><img src="img/rn_step5.jpg" width="900" height="506" alt="A low view of the front of the umbrella over the table, with a few blue drops in the air between the rim and the sand" loading="lazy"><figcaption>5 · Frame 200: drops stopped at the rim fall head first, nearly straight down to the sand.</figcaption></figure>
+  <figure><img src="img/rn_step6.jpg" width="900" height="506" alt="A close view of the canopy covered in many small round blue beads, with a few larger tailed drops among them" loading="lazy"><figcaption>6 · Frame 260: the 2000 beads that stay where they land, and the running drops among them.</figcaption></figure>
+</div>
+<div class="col">
+
+  <h3 id="rain-s9-beads">Step 9 · The beads</h3>
+  <ol class="steps">
+    <li><b>The bead</b>: an Ico Sphere, Subdivisions 1, Radius 1, scaled to <span class="v">0.8</span> along Y and moved <span class="v">+0.7</span> along Y, Shade Smooth, the water material. Name it <code>Bead_Shape</code>, in <code>Particle Shapes</code>.</li>
+    <li>Select <code>Umbrella_Canopy</code> › Particles › <b>+</b>, Emitter, name <code>Rain_Beads</code>, Seed 23232: Number <span class="v">2000</span>, Frame Start 1, End <span class="v">251</span>, Lifetime 1000; Faces, Random, Even Distribution. Physics <b>None</b>: each bead stays where it is born. Size <span class="v">0.0049</span>, Random Size 0.4. Rotation on, Orientation <b>Normal</b> (the bead's +Y along the cloth's normal, so it sits on the cloth). Render As Object <code>Bead_Shape</code>, Display As Rendered.</li>
+    <li>In the canopy's modifier stack, move <code>Rain_Beads</code> up to just under Collision, <b>above Solidify</b>.</li>
+  </ol>
+  <aside class="warn"><span class="tag">Be aware</span><p>If the beads' particle system sits below Solidify, it is born from the solidified cloth and takes its normals from the cloth's underside: all 2000 beads hang under the umbrella. The order must be Collision, Rain_Beads, Solidify.</p></aside>
+
+  <h3 id="rain-s10-bake">Step 10 · Bake the rain</h3>
+  <ol class="steps">
+    <li>Select <code>Rain_Emitter</code> › Particles › <code>Rain_Drops</code> › <b>Cache</b>: Start <span class="v">1</span>, End <span class="v">290</span>. Click <b>Bake</b>. It takes about a minute; the cache (about 0.8 MB) is stored in the .blend.</li>
+    <li>Scrub the timeline from 51 to 290: the drops already cover the umbrella at frame 51, slide toward the rim, stop at the deflectors and fall to the sand.</li>
+    <li>After any change to the umbrella, the deflectors, the wind or the particle settings, click <b>Delete Bake</b> and <b>Bake</b> again: a baked cache doesn't see changes.</li>
+  </ol>
+  <aside class="file"><span class="tag">In your file</span><p>At frame 290, about 72 drops are on the cloth and 11 in the air, and 137 have reached the sand; at any moment, at most one drop is found under the cloth (one that slipped through). <span class="path">scripts/build_rain.py</span> builds the whole rain and bakes it; <span class="path">scripts/build_all.py</span> rebuilds the .blend from nothing.</p></aside>
+
+  <h3 id="rain-s11-render">Step 11 · Cameras and rendering it yourself</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Camera</th><th>Location</th><th>Looks at</th><th>Lens</th><th>F-stop</th></tr></thead>
+    <tbody>
+      <tr><td>Cam_01_Overview</td><td class="n">(2.0, −5.2, 2.35)</td><td class="n">(0.05, 0.05, 1.2)</td><td class="n">32</td><td class="n">11</td></tr>
+      <tr><td>Cam_02_Canopy_Top</td><td class="n">(1.9, −2.9, 3.9)</td><td class="n">(0.12, 0.30, 1.85)</td><td class="n">30</td><td class="n">11</td></tr>
+      <tr><td>Cam_03_Rim_Drips</td><td class="n">(0.35, −2.55, 1.8)</td><td class="n">(−0.4, −0.95, 1.55)</td><td class="n">45</td><td class="n">5.6</td></tr>
+      <tr><td>Cam_04_Under_Umbrella</td><td class="n">(1.1, −2.9, 0.6)</td><td class="n">(0, 0, 0.9)</td><td class="n">22</td><td class="n">8</td></tr>
+      <tr><td>Cam_05_Animation</td><td class="n">(1.75, −4.25, 2.0)</td><td class="n">(0.08, −0.18, 1.17)</td><td class="n">31</td><td class="n">11</td></tr>
+    </tbody>
+  </table></div>
+  <ol class="steps">
+    <li>Each camera gets a focus empty, Depth of Field on. Render tab: <b>Cycles</b>, Max Samples <span class="v">192</span>, Noise Threshold 0.015, Denoise on, Max Bounces 12, Transparent 16, Transmission 12, Caustics off. <b>Motion Blur</b> on, Shutter <span class="v">0.5</span>: falling drops streak a little, as rain does. Color Management: AgX, <b>Punchy</b>, Exposure <span class="v">0.3</span>. Output 1920 × 1080.</li>
+    <li><b>Nothing is rendered yet.</b> Open a terminal (PowerShell) in <span class="path">projects/09-rain</span> and run the jobs below. Write the full path to Blender, <span class="path">"C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"</span>, where it says <code>blender</code> (in PowerShell, put <code>&amp;</code> before the quoted path).</li>
+  </ol>
+<pre><code># 1. five stills on frame 200 -> renders/Cam_01_Overview.png ...
+blender -b rain.blend -P scripts/render.py -- stills
+
+# 2. the 10-second animation, frames 51-290 -> renders/animation/rain_0051.png ...
+blender -b rain.blend -P scripts/render.py -- anim
+
+# 3. the frames joined into a video -> renders/rain_animation.mp4
+blender -b rain.blend -P scripts/render.py -- video</code></pre>
+  <ul>
+    <li><code>stills</code> takes <code>[frame] [percent] [samples] [camera names…]</code>: <code>stills 200 50 64 Cam_03_Rim_Drips</code> is one quick half-size test.</li>
+    <li><code>anim</code> takes <code>[percent] [samples] [first] [last] [eevee]</code>; the defaults are 100 %, 64 samples, 51, 290, Cycles. Frames already on disk are skipped, so you can stop it (<kbd>Ctrl</kbd>+<kbd>C</kbd>) and start it again later, or run it in two terminals at once to share the frames.</li>
+    <li>Full-size Cycles on a computer without a graphics card takes minutes a frame, so 240 frames take many hours. Try a draft first: <code>anim 50 32</code> (half size, 32 samples), or <code>anim 100 64 51 290 eevee</code>, which renders with EEVEE and is much faster. Delete <span class="path">renders/animation/</span> before rendering again at another size.</li>
+    <li><code>video</code> needs no rendering: it joins whatever frames are in <span class="path">renders/animation/</span> into an H.264 MP4 at 24 fps, the size the frames were rendered.</li>
+  </ul>
+  <aside class="file"><span class="tag">In your file</span><p>The scripts in <span class="path">09-rain/scripts/</span> rebuild everything in order: <span class="path">build_scene.py</span> (sand, sky, sun, the table set), <span class="path">build_umbrella.py</span>, <span class="path">build_rain.py</span> (particles, deflectors, wind, gravity, the bake) and <span class="path">studio.py</span> (cameras and render settings), all run by <span class="path">build_all.py</span>; then <span class="path">render.py</span> and <span class="path">step_pictures.py</span> (the seven Workbench pictures in <span class="path">renders/steps/</span>). They all read <span class="path">layout.py</span>.</p></aside>
+
+  <h4>Check your result</h4>
+  <ul class="checklist">
+    <li>A plane of beach sand with ripples and grains, no water, fading into a grey rainy haze with no hard horizon.</li>
+    <li>The Part 9 table, cloth, fruit plate and wheatgrass bowl stand on the sand in the umbrella's shadow, the grass standing upright.</li>
+    <li>The umbrella has 14 panels in the photo's colour order and a scalloped rim with a white hem, on one simple pole with a small finial: no ribs, stretchers, runner, vent, strap or flap. It leans 15° over the table.</li>
+    <li>Scrubbing 51 to 290: drops already cover the cloth, slide slowly head first straight down the slope with their tails behind, stop at the rim and fall head first, nearly straight, to the sand; beads build up on the cloth and stay put; none hang under the umbrella.</li>
+    <li>The deflectors and the emitter don't show in a render, and the drops look like clear water.</li>
+  </ul>
+</div>
+</section>
+</main>
+</div>
+</body>
+</html>
